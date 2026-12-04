@@ -75,14 +75,6 @@ const INSTITUTION_LINKS =
 // `lastDate` is optional.
 // ─────────────────────────────────────────────────────────────
 const NOTICES = [
-  {
-    id: "talent-hunt-2027",
-    date: "2026-11-13",
-    category: "Admissions",
-    title: "Sandip Talent Hunt 2027 – Registration Open",
-    lastDate: "30 Nov 2026",
-    href: "/notices/talent-hunt-2027",
-  },
   // Placeholders — replace each with a real notice when it is available
   // (just delete the `comingSoon: true` line and fill in the fields).
   {
