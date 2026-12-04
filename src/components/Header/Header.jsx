@@ -25,7 +25,7 @@ import Navbar from "./Navbar";
 const CONDENSE_AT = 90;
 const EXPAND_AT = 30;
 
-function Header({ overlay = false }) {
+function Header({ overlay = false, helpline = null }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -53,8 +53,8 @@ function Header({ overlay = false }) {
       {!overlay && <div aria-hidden="true" className="h-20 xl:h-[120px]" />}
 
       <div className="fixed left-0 top-0 z-50 w-full">
-        {!scrolled && <TopBar overlay={overlay} scrolled={scrolled} />}
-        <Navbar overlay={overlay} scrolled={scrolled} />
+        {!scrolled && <TopBar overlay={overlay} scrolled={scrolled} helpline={helpline} />}
+        <Navbar overlay={overlay} scrolled={scrolled} helpline={helpline} />
       </div>
     </>
   );

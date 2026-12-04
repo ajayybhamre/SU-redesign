@@ -176,7 +176,7 @@ function MegaMenu({ item, sections, isOpen = false, onNavigate, align = "center"
           "
         >
           {/* Header section (Non-About menus) */}
-          {item?.header && !isAbout && (
+          {item?.header && !isAbout && !isAdmissions && (
             <div className="flex items-center justify-between pb-4 mb-5 border-b border-gray-100 dark:border-gray-800 gap-8">
               <div className="flex items-center gap-3.5">
                 {!isAdmissions && (
@@ -434,13 +434,7 @@ function MegaMenu({ item, sections, isOpen = false, onNavigate, align = "center"
                             <div className="flex items-center gap-3">
                               <LinkVisual link={link} />
 
-                              <span
-                                className={`relative inline-block text-gray-900 dark:text-white group-hover/item:text-[#C8102E] transition-colors py-0.5 ${
-                                  isAdmissions
-                                    ? "font-medium text-[15px] min-[1530px]:text-base" /* same as the nav bar items */
-                                    : "font-bold text-xs sm:text-sm"
-                                }`}
-                              >
+                              <span className="relative inline-block font-bold text-xs sm:text-sm text-gray-900 dark:text-white group-hover/item:text-[#C8102E] transition-colors py-0.5">
                                 {link.title}
 
                                 <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#C8102E] group-hover/item:w-full transition-all duration-300 rounded-full" />
@@ -471,14 +465,24 @@ function MegaMenu({ item, sections, isOpen = false, onNavigate, align = "center"
 
           {/* Single link shown once, centred under all columns (Admissions: shared FAQ) */}
           {item?.footerLink && (
-            <div className="mt-5 flex justify-center border-t border-gray-100 pt-4 dark:border-gray-800">
+            <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-gray-100 pt-4 dark:border-gray-800">
+              <span aria-hidden="true" />
               <MenuLink
                 link={item.footerLink}
-                className="group/item inline-flex items-center gap-2.5 rounded-xl border border-gray-100 bg-white px-6 py-3 font-medium text-[15px] min-[1530px]:text-base text-gray-900 transition-all duration-300 hover:border-red-100 hover:bg-red-50/40 hover:text-[#C8102E] dark:border-gray-800 dark:bg-[#161618] dark:text-white dark:hover:border-red-950 dark:hover:bg-red-950/20"
+                className="group/item inline-flex items-center gap-2.5 rounded-xl border border-gray-100 bg-white px-6 py-3 font-bold text-xs sm:text-sm text-gray-900 transition-all duration-300 hover:border-red-100 hover:bg-red-50/40 hover:text-[#C8102E] dark:border-gray-800 dark:bg-[#161618] dark:text-white dark:hover:border-red-950 dark:hover:bg-red-950/20"
               >
                 {item.footerLink.icon && <item.footerLink.icon size={18} className="text-[#C8102E] dark:text-red-400" />}
                 {item.footerLink.title}
               </MenuLink>
+              {/* "Admissions Open" badge, bottom right */}
+              <div className="flex justify-end">
+                {item.header?.badgeText && (
+                  <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#fff1f2] dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 border border-red-200/80 dark:border-red-900/50 text-xs font-extrabold whitespace-nowrap shadow-2xs">
+                    <Sparkles size={13} className="text-[#C8102E] dark:text-red-400 animate-pulse" />
+                    <span>{item.header.badgeText}</span>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>

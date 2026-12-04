@@ -83,19 +83,21 @@ const NOTICES = [
     lastDate: "30 Nov 2026",
     href: "/notices/talent-hunt-2027",
   },
+  // Placeholders — replace each with a real notice when it is available
+  // (just delete the `comingSoon: true` line and fill in the fields).
   {
-    id: "exam-schedule-winter-2026",
+    id: "coming-soon-2",
     date: "2026-11-10",
-    category: "Exam",
-    title: "Examination Schedule – Winter 2026",
-    href: "/notices/exam-schedule-winter-2026",
+    category: "General",
+    title: "Coming Soon",
+    comingSoon: true,
   },
   {
-    id: "circular-students-faculty",
+    id: "coming-soon-3",
     date: "2026-11-05",
-    category: "Circular",
-    title: "Important Circular for Students & Faculty",
-    href: "/notices/circular-students-faculty",
+    category: "General",
+    title: "Coming Soon",
+    comingSoon: true,
   },
 ];
 
@@ -229,10 +231,12 @@ const writeSeen = (id) => {
   }
 };
 
+const REAL_NOTICES = NOTICES.filter((n) => !n.comingSoon);
+
 const countUnseen = (lastSeenId) => {
-  if (!lastSeenId) return NOTICES.length;
-  const idx = NOTICES.findIndex((n) => n.id === lastSeenId);
-  return idx === -1 ? NOTICES.length : idx;
+  if (!lastSeenId) return REAL_NOTICES.length;
+  const idx = REAL_NOTICES.findIndex((n) => n.id === lastSeenId);
+  return idx === -1 ? REAL_NOTICES.length : idx;
 };
 
 // ─────────────────────────────────────────────────────────────
@@ -472,6 +476,26 @@ function NoticeModal({ onClose }) {
           )}
 
           {NOTICES.map((notice, i) => {
+            if (notice.comingSoon) {
+              return (
+                <li
+                  key={notice.id}
+                  className="su-row-in flex items-center gap-4 py-4"
+                  style={{ animationDelay: `${120 + i * 70}ms` }}
+                >
+                  <div className="flex w-[76px] shrink-0 flex-col items-center justify-center rounded-lg bg-slate-100 py-2 text-slate-400">
+                    <BellIcon className="h-6 w-6" />
+                    <span className="mt-1 text-xs font-medium">Soon</span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-block rounded-md bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-500">
+                      Notice
+                    </span>
+                    <p className="mt-1 font-semibold leading-snug text-slate-400">Coming Soon</p>
+                  </div>
+                </li>
+              );
+            }
             const { day, monthYear } = formatDateParts(notice.date);
             return (
               <li
@@ -514,15 +538,17 @@ function NoticeModal({ onClose }) {
         </ul>
 
         {/* ── Footer ── */}
-        <div className="shrink-0 bg-[#F1F4FA] px-6 py-4 flex justify-center">
-          <a
-            href={VIEW_ALL_NOTICES_HREF}
-            className="group inline-flex items-center gap-2 rounded-full bg-[#0d1b3e] px-7 py-2.5 font-semibold text-white shadow-md transition hover:bg-[#D7193F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0d1b3e] focus-visible:ring-offset-2"
-          >
-            View All Notices
-            <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </a>
-        </div>
+        {REAL_NOTICES.length > 0 && (
+          <div className="shrink-0 bg-[#F1F4FA] px-6 py-4 flex justify-center">
+            <a
+              href={VIEW_ALL_NOTICES_HREF}
+              className="group inline-flex items-center gap-2 rounded-full bg-[#0d1b3e] px-7 py-2.5 font-semibold text-white shadow-md transition hover:bg-[#D7193F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0d1b3e] focus-visible:ring-offset-2"
+            >
+              View All Notices
+              <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          </div>
+        )}
       </div>
     </div>,
     document.body
@@ -540,7 +566,7 @@ function NoticeModal({ onClose }) {
 // ─────────────────────────────────────────────────────────────
 const Divider = () => <span aria-hidden="true" className="h-4 w-px bg-white/20" />;
 
-function TopBar({ overlay = false, scrolled = false }) {
+function TopBar({ overlay = false, scrolled = false, helpline = null }) {
   const [isNoticeOpen, setIsNoticeOpen] = useState(false);
   const [unseenCount, setUnseenCount] = useState(0);
 
@@ -550,8 +576,8 @@ function TopBar({ overlay = false, scrolled = false }) {
 
   const openNotices = useCallback(() => {
     setIsNoticeOpen(true);
-    if (NOTICES[0]) {
-      writeSeen(NOTICES[0].id);
+    if (REAL_NOTICES[0]) {
+      writeSeen(REAL_NOTICES[0].id);
       setUnseenCount(0);
     }
   }, []);
@@ -584,15 +610,19 @@ function TopBar({ overlay = false, scrolled = false }) {
           <div className="mx-auto hidden h-12 max-w-[1600px] items-center justify-between px-8 xl:flex">
             <QuickLinks className="flex items-center gap-6" itemClass="text-[13px]" />
 
-            {/* right: SUAT · SU-JEE · institutions · 360° · notices */}
+            {/* right: helpline (when passed) · institutions · 360° · notices */}
             <div className="flex items-center gap-3">
-              {/* <a
-                href={HELPLINE.tel}
-                className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[13px] font-semibold text-white transition hover:bg-white/10"
-              >
-                <Phone className="h-3.5 w-3.5 text-[#E3C567]" />
-                {HELPLINE.label}
-              </a> */}
+              {helpline && (
+                <a
+                  href={helpline.tel}
+                  aria-label={`${helpline.sublabel || "Admission Helpline"}: ${helpline.label}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-[#C8102E] hover:ring-[#C8102E]"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#E3C567]" />
+                  <span className="font-medium text-white/80">Admission Helpline:</span>
+                  <span>{helpline.label}</span>
+                </a>
+              )}
 
               {/* <HighlightLinks /> */}
               <Divider />
@@ -615,8 +645,18 @@ function TopBar({ overlay = false, scrolled = false }) {
               itemClass="text-[12px]"
             />
 
-            {/* row 2: exam pills on the left, 360° + notices on the right */}
+            {/* row 2: helpline (when passed) on the left, 360° + notices on the right */}
             <div className="flex h-11 items-center justify-between gap-2 border-t border-white/10 px-3 sm:px-4">
+              {helpline && (
+                <a
+                  href={helpline.tel}
+                  aria-label={`${helpline.sublabel || "Admission Helpline"}: ${helpline.label}`}
+                  className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-[#C8102E]"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#E3C567]" />
+                  <span className="truncate">{helpline.label}</span>
+                </a>
+              )}
               {/* <HighlightLinks /> */}
               <div className="flex items-center gap-1">
                 <Tour360Link />

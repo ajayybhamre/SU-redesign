@@ -19,7 +19,11 @@ import whiteLogo from "../../assets/images/SU-NAAC-white.png";
 import { useTheme } from "../../context/ThemeContext";
 
 // Admission helpline (also set in TopBar.jsx) — confirm the number with your team
-const HELPLINE = { label: "1800-212-2714", tel: "tel:18002122714" };
+const HELPLINE = {
+  label: "1800-212-2714",
+  tel: "tel:18002122714",
+  sublabel: "Admission Helpline (toll-free)",
+};
 
 /*
   LAYOUT BREAKPOINTS
@@ -73,7 +77,8 @@ function MobileSectionLink({ link, children, ...props }) {
 /* `scrolled` now comes from <Header> (single scroll listener with hysteresis).
    The Navbar used to run its own `scrollY > 80` listener, which fought with the
    Header's and caused the flicker. */
-function Navbar({ overlay = false, scrolled = false }) {
+function Navbar({ overlay = false, scrolled = false, helpline = null }) {
+  const activeHelpline = helpline || HELPLINE;
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
 
@@ -1048,7 +1053,7 @@ function Navbar({ overlay = false, scrolled = false }) {
           {/* Mobile helpline */}
           <li className="border-b border-gray-200 dark:border-gray-700">
             <a
-              href={HELPLINE.tel}
+              href={activeHelpline.tel}
               className={`flex items-center gap-3 px-6 py-4 ${
                 isDark ? "text-white hover:text-red-400" : "text-gray-800 hover:text-red-600"
               }`}
@@ -1058,9 +1063,9 @@ function Navbar({ overlay = false, scrolled = false }) {
               </span>
               <span>
                 <span className="block text-xs text-gray-500 dark:text-gray-400">
-                  Admission Helpline (toll-free)
+                  {activeHelpline.sublabel || "Admission Helpline"}
                 </span>
-                <span className="block font-semibold">{HELPLINE.label}</span>
+                <span className="block font-semibold">{activeHelpline.label}</span>
               </span>
             </a>
           </li>
