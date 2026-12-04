@@ -84,7 +84,7 @@ export default function FindUsOnline() {
         <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-12 lg:gap-10">
           {/* ---------- left: social cards + stats ---------- */}
           <div className="lg:col-span-5">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               {socialLinks.map((s, i) => {
                 const Icon = ICONS[s.id];
                 return (
@@ -95,7 +95,7 @@ export default function FindUsOnline() {
                     rel="noopener noreferrer"
                     data-aos={i % 2 === 0 ? "fade-right" : "fade-left"}
                     data-aos-delay={i * 80}
-                    className="group relative min-w-0 overflow-hidden rounded-2xl border border-white/70 bg-white/70 p-4 shadow-lg shadow-slate-900/5 backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#C8102E]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] dark:border-white/10 dark:bg-white/5 sm:p-5"
+                    className="group relative min-w-0 overflow-hidden rounded-xl border border-white/70 bg-white/70 p-3 shadow-lg shadow-slate-900/5 backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#C8102E]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] dark:border-white/10 dark:bg-white/5 sm:p-3.5"
                   >
                     <span
                       aria-hidden="true"
@@ -103,19 +103,19 @@ export default function FindUsOnline() {
                     />
                     <div className="flex items-start justify-between">
                       <span
-                        className={`grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br text-white shadow-md transition duration-300 group-hover:rotate-6 group-hover:scale-110 sm:h-12 sm:w-12 ${s.tone}`}
+                        className={`grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br text-white shadow-md transition duration-300 group-hover:rotate-6 group-hover:scale-110 sm:h-9 sm:w-9 ${s.tone}`}
                       >
-                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                        <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       </span>
                       <ArrowUpRight className="h-4 w-4 text-slate-400 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#C8102E]" />
                     </div>
-                    <div className="mt-3 text-[15px] font-bold text-slate-900 dark:text-white sm:mt-4 sm:text-[17px]">
+                    <div className="mt-2 text-[14px] font-bold text-slate-900 dark:text-white sm:text-[15px]">
                       {s.name}
                     </div>
-                    <div className="line-clamp-2 text-[13px] leading-snug text-slate-600 dark:text-slate-300 sm:text-[14px]">
+                    <div className="line-clamp-2 text-[12px] leading-snug text-slate-600 dark:text-slate-300 sm:text-[13px]">
                       {s.line}
                     </div>
-                    <div className="mt-1 truncate text-[12px] font-medium text-slate-400 dark:text-slate-500 sm:text-[13px]">
+                    <div className="mt-0.5 truncate text-[11px] font-medium text-slate-400 dark:text-slate-500 sm:text-[12px]">
                       {s.handle}
                     </div>
                   </a>
@@ -126,16 +126,16 @@ export default function FindUsOnline() {
           </div>
 
           {/* ---------- right: campus photo + link to the campus explorer ---------- */}
-          <div data-aos="fade-up" data-aos-delay="150" className="min-w-0 lg:col-span-7">
+          <div data-aos="fade-up" data-aos-delay="150" className="min-w-0 lg:col-span-7 lg:self-center">
             <a
               data-campus
               href={CAMPUS_EXPLORER_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Explore the Sandip University campus (opens in a new tab)"
-              className="group relative block overflow-hidden lg:h-full rounded-3xl border border-white/70 bg-slate-800 shadow-2xl shadow-slate-900/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] focus-visible:ring-offset-2 dark:border-white/10 sm:rounded-[28px]"
+              className="group relative block overflow-hidden rounded-3xl border border-white/70 bg-slate-800 shadow-2xl shadow-slate-900/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] focus-visible:ring-offset-2 dark:border-white/10 sm:rounded-[28px]"
             >
-              <div className="relative aspect-[1859/846] lg:aspect-auto lg:h-full lg:min-h-[420px]">
+              <div className="relative aspect-[1859/846]">
                 <img
                   src={campusMapImage}
                   alt="Aerial view of the Sandip University campus"
