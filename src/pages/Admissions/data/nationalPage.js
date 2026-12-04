@@ -1,5 +1,5 @@
 import { ADMISSION_YEAR } from "../../../utils/siteConfig";
-import banner from "../../../assets/images/admissions-banner.webp";
+import banner from "../../../assets/images/campus-hero-entrance.webp";
 import content from "./national";
 
 export default {

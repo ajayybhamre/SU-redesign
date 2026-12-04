@@ -24,7 +24,7 @@ import Footer from "../../components/Footer";
 import SEO from "../../components/SEO/SEO";
 import seoData from "../../components/SEO/seoData";
 import Breadcrumb from "../../components/Breadcrumb/Breadcrumb";
-import iqacBanner from "../../assets/images/IMG_0868.webp";
+import iqacBanner from "../../assets/images/campus-hero-mountains.webp";
 
 // Each tab component is lazy-loaded only when its /iqac#<tab> URL is visited or clicked
 const IQACAboutPage = lazy(() => import("./subpages/IQACAboutPage"));

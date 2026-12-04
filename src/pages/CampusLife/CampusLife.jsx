@@ -6,7 +6,7 @@ import SEO from "../../components/SEO/SEO";
 import seoData from "../../components/SEO/seoData";
 import Breadcrumb from "../../components/Breadcrumb/Breadcrumb";
 
-import campusLifeBanner from "../../assets/images/campus-life/campus/campus-1.jpg";
+import campusLifeBanner from "../../assets/images/campus-hero-entrance.webp";
 
 import tabData from "./tabData";
 import CampusLifeContentArea from "./CampusLifeContentArea";

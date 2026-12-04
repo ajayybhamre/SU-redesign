@@ -14,7 +14,7 @@ export default function Breadcrumb({
 
   return (
     <section
-      className="relative flex min-h-[90vh] items-end overflow-hidden pb-24 pt-36 md:min-h-screen md:pt-40 md:pb-28"
+      className="relative flex min-h-[calc(100svh-13rem)] items-end overflow-hidden pb-12 pt-16 md:min-h-[calc(100svh-9.5rem)] md:pb-16 md:pt-20"
       style={{
         backgroundImage: `url(${image})`,
         backgroundSize: "cover",
@@ -25,7 +25,7 @@ export default function Breadcrumb({
       {/* Light blue wash across the whole image (was /45) */}
       <div className="absolute inset-0 bg-[#081b3a]/20" />
       {/* Bottom scrim so the text stays readable (was from-black/80 via-black/50 to-black/30) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/5" />
 
       <div className="relative mx-auto w-full max-w-7xl px-6 lg:px-8">
         <span className="border-l-2 border-[var(--brand-red-600)] pl-4 text-xs font-bold uppercase tracking-[0.2em] text-white/80">
