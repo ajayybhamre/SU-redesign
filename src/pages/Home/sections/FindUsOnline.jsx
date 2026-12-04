@@ -1,14 +1,11 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, BookOpen, Compass, Globe, Maximize2, Users, Heart, Hand } from "lucide-react";
+import { ArrowUpRight, BookOpen, Compass, Globe } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import SectionBg from "../../../components/Animated/SectionBg";
 import SplitHeading from "../../../components/Animated/SplitHeading";
-import CountUp from "../../../components/Animated/CountUp";
-import { campusMapImage, mapPins, socialLinks, socialStats } from "../homeData";
+import { campusMapImage, socialLinks } from "../homeData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,36 +18,26 @@ const ICONS = {
   blogs: BookOpen,
 };
 
-const STAT_ICONS = [Users, Heart, Globe];
+
+const CAMPUS_EXPLORER_URL = "https://campus-compass-sandip-university.vercel.app/";
 
 export default function FindUsOnline() {
   const section = useRef(null);
-  const tabsRef = useRef(null);
-  const [active, setActive] = useState(0);
-  const pin = mapPins[active];
 
-  const select = (i) => {
-    setActive(i);
-    // keep the chosen tab visible in the scrollable tab row on mobile
-    const tab = tabsRef.current?.children[i];
-    tab?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-  };
-
-  /* pins drop onto the map one by one when it scrolls into view */
+  /* subtle entrance for the campus photo */
   useLayoutEffect(() => {
     const el = section.current;
     if (!el) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-pin]", {
-        y: -60,
-        scale: 0,
+      gsap.from("[data-campus]", {
+        y: 40,
+        scale: 0.96,
         opacity: 0,
-        duration: 0.8,
-        ease: "back.out(2.2)",
-        stagger: 0.18,
-        scrollTrigger: { trigger: "[data-map]", start: "top 80%", once: true },
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "[data-campus]", start: "top 85%", once: true },
       });
     }, el);
     return () => ctx.revert();
@@ -89,8 +76,8 @@ export default function FindUsOnline() {
             data-aos="fade-left"
             className="max-w-md text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[17px]"
           >
-            Follow Sandip University on your favourite platform, then tap the pins on the map to see
-            the labs, library, incubation cell and sports complex before you visit.
+            Follow Sandip University on your favourite platform, then take a virtual walk around our
+            300+ acre campus before you visit.
           </div>
         </div>
 
@@ -136,179 +123,40 @@ export default function FindUsOnline() {
               })}
             </div>
 
-            {/* <div
-              data-aos="zoom-in-up"
-              data-aos-delay="200"
-              className="mt-5 grid grid-cols-3 overflow-hidden rounded-2xl bg-[#0B192C] text-white shadow-xl shadow-[#0B192C]/20 bg-white-keep"
-            >
-              {socialStats.map((s, i) => {
-                const Icon = STAT_ICONS[i];
-                return (
-                  <div key={s.label} className={`p-5 ${i > 0 ? "border-l border-white/10" : ""}`}>
-                    <Icon className="h-4 w-4 text-[#FF5A70]" />
-                    <CountUp
-                      to={s.to}
-                      suffix={s.suffix}
-                      className="mt-2 block text-2xl font-extrabold sm:text-3xl"
-                    />
-                    <div className="text-xs uppercase tracking-wider text-white/60">{s.label}</div>
-                  </div>
-                );
-              })}
-            </div> */}
           </div>
 
-          {/* ---------- right: interactive campus map ---------- */}
+          {/* ---------- right: campus photo + link to the campus explorer ---------- */}
           <div data-aos="fade-up" data-aos-delay="150" className="min-w-0 lg:col-span-7">
-            <div
-              data-map
-              className="overflow-hidden rounded-3xl border border-white/70 bg-white shadow-2xl shadow-slate-900/15 dark:border-white/10 dark:bg-[#15151A] sm:rounded-[28px]"
+            <a
+              data-campus
+              href={CAMPUS_EXPLORER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Explore the Sandip University campus (opens in a new tab)"
+              className="group relative block overflow-hidden lg:h-full rounded-3xl border border-white/70 bg-slate-800 shadow-2xl shadow-slate-900/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] focus-visible:ring-offset-2 dark:border-white/10 sm:rounded-[28px]"
             >
-              {/* mobile only: map labels sit above the map so they don't cover the pins */}
-              <div className="flex items-center justify-between gap-2 px-4 py-3 sm:hidden">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <Compass className="h-3.5 w-3.5 text-[#C8102E]" />
-                  300+ acre campus map
-                </span>
-                <Link
-                  to="/aboutus"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0B192C] px-3 py-1.5 text-[11px] font-bold text-white"
-                >
-                  Full map <Maximize2 className="h-3 w-3" />
-                </Link>
-              </div>
-
-              {/* map keeps the photo's own shape so pins stay on the right buildings */}
-              <div className="relative aspect-[1859/846] overflow-hidden bg-slate-800">
+              <div className="relative aspect-[1859/846] lg:aspect-auto lg:h-full lg:min-h-[420px]">
                 <img
                   src={campusMapImage}
                   alt="Aerial view of the Sandip University campus"
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-black/15 transition-opacity duration-500 group-hover:from-black/65" />
 
-                {/* desktop / tablet labels on top of the map */}
-                <span className="absolute left-4 top-4 hidden items-center gap-2 rounded-full bg-black/55 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md sm:inline-flex">
+                <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md sm:left-4 sm:top-4 sm:px-3.5 sm:py-1.5 sm:text-xs">
                   <Compass className="h-3.5 w-3.5 text-[#FF5A70]" />
-                  300+ acre campus map
-                </span>
-                <Link
-                  to="/aboutus"
-                  className="absolute right-4 top-4 hidden items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-slate-900 shadow-lg transition hover:bg-rose-50 bg-white-keep sm:inline-flex"
-                >
-                  Open full map <Maximize2 className="h-3.5 w-3.5" />
-                </Link>
-
-                {/* mobile tap hint */}
-                <span className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md sm:hidden">
-                  <Hand className="h-3 w-3" /> Tap a pin
+                  300+ acre campus
                 </span>
 
-                {mapPins.map((p, i) => {
-                  const on = i === active;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      data-pin
-                      aria-label={`Show ${p.tab} on the map`}
-                      aria-pressed={on}
-                      onClick={() => select(i)}
-                      onMouseEnter={() => setActive(i)}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 p-1.5 focus:outline-none"
-                      // clamp keeps edge pins fully inside the map on small screens
-                      style={{
-                        left: `clamp(16px, ${p.x}%, calc(100% - 16px))`,
-                        top: `clamp(16px, ${p.y}%, calc(100% - 16px))`,
-                        zIndex: on ? 20 : 10,
-                      }}
-                    >
-                      <span className="relative grid place-items-center">
-                        {on && (
-                          <span className="absolute h-9 w-9 animate-ping rounded-full bg-[#C8102E]/50 sm:h-14 sm:w-14" />
-                        )}
-                        <span
-                          className={`relative grid h-6 w-6 place-items-center rounded-full border-2 border-white shadow-xl transition duration-300 sm:h-10 sm:w-10 ${
-                            on ? "scale-125 bg-[#C8102E]" : "bg-[#0B192C] hover:scale-110"
-                          }`}
-                        >
-                          <span className="h-1.5 w-1.5 rounded-full bg-white sm:h-2.5 sm:w-2.5" />
-                        </span>
-                        {/* pin label: desktop only — on mobile the tabs below show the name */}
-                        {on && (
-                          <span className="absolute left-1/2 top-full mt-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-slate-900 shadow bg-white-keep sm:block">
-                            {p.tab}
-                          </span>
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-3 p-4 sm:justify-end sm:p-7">
+                  <span className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C8102E] px-6 py-3 text-sm font-bold text-white shadow-xl shadow-[#C8102E]/40 transition duration-300 group-hover:bg-[#A00C24] sm:w-auto sm:text-base">
+                    Explore campus
+                    <ArrowUpRight className="h-5 w-5 transition duration-300 group-hover:rotate-45" />
+                  </span>
+                </span>
               </div>
-
-              {/* place tabs: one swipeable row on mobile, wrapping on larger screens */}
-              <div
-                ref={tabsRef}
-                className="flex gap-2 overflow-x-auto px-4 pt-4 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:px-6 [&::-webkit-scrollbar]:hidden"
-              >
-                {mapPins.map((p, i) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => select(i)}
-                    aria-pressed={i === active}
-                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] sm:px-4 sm:text-sm ${
-                      i === active
-                        ? "bg-[#C8102E] text-white shadow-md shadow-[#C8102E]/30"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20"
-                    }`}
-                  >
-                    {p.tab}
-                  </button>
-                ))}
-              </div>
-
-              {/* info card for the selected pin */}
-              <div className="p-4 sm:p-6" aria-live="polite">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={pin.id}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.3 }}
-                    className="flex flex-col gap-4 sm:flex-row sm:items-center"
-                  >
-                    <img
-                      src={pin.image}
-                      alt=""
-                      loading="lazy"
-                      className="aspect-[16/9] w-full rounded-2xl object-cover sm:aspect-auto sm:h-24 sm:w-32 sm:shrink-0"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-bold uppercase tracking-wider text-[#C8102E] sm:text-sm sm:normal-case sm:tracking-normal">
-                        {pin.kind}
-                      </div>
-                      <div className="mt-0.5 text-lg font-extrabold leading-snug text-slate-900 dark:text-white sm:text-xl">
-                        {pin.title}
-                      </div>
-                      <div className="mt-1 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[15px]">
-                        {pin.text}
-                      </div>
-                    </div>
-                    <Link
-                      to={pin.to}
-                      aria-label={`Learn more about ${pin.title}`}
-                      className="group inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#C8102E] font-bold text-white transition hover:bg-[#A00C24] sm:w-11"
-                    >
-                      <span className="text-sm sm:hidden">Learn more</span>
-                      <ArrowUpRight className="h-5 w-5 transition group-hover:rotate-45" />
-                    </Link>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>

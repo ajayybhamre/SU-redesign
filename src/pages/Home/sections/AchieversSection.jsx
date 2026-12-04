@@ -40,15 +40,15 @@ const allVideos = [...featuredTestimonials, ...studentJourneys]
   .map((v) => ({ ...v, id: extractYouTubeId(v.url) }))
   .filter((v) => v.id);
 
-export default function AchieversSection() {
+export default function AchieversSection({ videoIds = SLIDER_VIDEO_IDS }) {
   const section = useRef(null);
   const swiperRef = useRef(null);
   const [activeVideoId, setActiveVideoId] = useState(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
   const sliderVideos = useMemo(
-    () => SLIDER_VIDEO_IDS.map((id) => allVideos.find((v) => v.id === id)).filter(Boolean),
-    [],
+    () => videoIds.map((id) => allVideos.find((v) => v.id === id)).filter(Boolean),
+    [videoIds],
   );
   const remaining = Math.max(allVideos.length - sliderVideos.length, 0);
 
