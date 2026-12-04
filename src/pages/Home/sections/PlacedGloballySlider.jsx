@@ -32,15 +32,15 @@ function useLayout(stageRef) {
   }, [stageRef]);
 
   const mobile = width < 640;
-  const cardW = mobile ? Math.round(width * 0.76) : Math.min(Math.round(width * 0.66), 880);
-  const cardH = mobile ? 500 : 380;
+  const cardW = mobile ? Math.round(width * 0.76) : Math.min(Math.round(width * 0.58), 760);
+  const cardH = mobile ? 470 : 320;
   const gap = mobile ? 8 : 16;
 
   const slot = (d) => {
     const abs = Math.abs(d);
     if (abs === 0) return { w: cardW, h: cardH, x: 0, opacity: 1, z: 30 };
-    const w1 = mobile ? 34 : 88;
-    const h1 = mobile ? 300 : 212;
+    const w1 = mobile ? 34 : 76;
+    const h1 = mobile ? 270 : 182;
     if (abs === 1) {
       return {
         w: w1,
@@ -50,8 +50,8 @@ function useLayout(stageRef) {
         z: 20,
       };
     }
-    const w2 = mobile ? 0 : 58;
-    const h2 = mobile ? 0 : 132;
+    const w2 = mobile ? 0 : 50;
+    const h2 = mobile ? 0 : 114;
     return {
       w: w2,
       h: h2,
@@ -165,10 +165,10 @@ export default function PlacedGloballySlider() {
                 animate={{ opacity: isActive ? 1 : 0 }}
                 transition={{ duration: 0.4, delay: isActive ? 0.15 : 0 }}
                 style={{ width: cardW - (mobile ? 12 : 16), height: cardH - (mobile ? 12 : 16) }}
-                className="relative flex flex-col overflow-hidden rounded-[22px] sm:grid sm:grid-cols-[1.05fr_1fr] sm:rounded-[26px]"
+                className="relative flex flex-col overflow-hidden rounded-[22px] sm:grid sm:grid-cols-[1.2fr_1fr] sm:rounded-[26px]"
               >
                 {/* text */}
-                <div className="order-2 flex flex-1 flex-col justify-between bg-white-keep bg-white px-5 pb-5 pt-4 text-left sm:order-1 sm:px-9 sm:py-9">
+                <div className="order-2 flex flex-1 flex-col justify-between bg-white-keep bg-white px-5 pb-5 pt-4 text-left sm:order-1 sm:px-8 sm:py-7">
                   <div>
                     <AnimatePresence mode="wait">
                       {isActive && (
@@ -189,7 +189,7 @@ export default function PlacedGloballySlider() {
                           </motion.div>
                           <motion.h4
                             variants={{ hide: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }}
-                            className="mt-3 text-[26px] font-extrabold leading-[1.1] tracking-tight text-[#0B192C] sm:mt-4 sm:text-[34px]"
+                            className="mt-3 text-[26px] font-extrabold leading-[1.1] tracking-tight text-[#0B192C] sm:mt-4 sm:text-[30px]"
                           >
                             Now building a career in{" "}
                             <span className="text-[#C8102E]">{p.location}</span>
@@ -221,7 +221,7 @@ export default function PlacedGloballySlider() {
                 </div>
 
                 {/* photo */}
-                <div className="relative order-1 h-[220px] shrink-0 overflow-hidden rounded-[18px] bg-slate-200 sm:order-2 sm:h-auto sm:rounded-[22px]">
+                <div className="relative order-1 h-[170px] shrink-0 overflow-hidden rounded-[18px] bg-slate-200 sm:order-2 sm:h-auto sm:rounded-[22px]">
                   <motion.img
                     src={p.image}
                     alt={p.name}
