@@ -1,0 +1,291 @@
+/* =========================================
+   UNIVERSITY COMMITTEES DATA (11 STATUTORY CELLS)
+   Source: https://www.sandipuniversity.edu.in/commitees.php
+========================================= */
+
+const m = (sr, name, detail, role, phone = "", email = "") => ({
+  sr,
+  name,
+  detail,
+  role,
+  phone,
+  email,
+});
+
+export const GRIEVANCE_MECHANISM_URL =
+  "https://www.sandipuniversity.edu.in/Grievances-Redressal-Mechanism.php";
+
+export const SGRC_FORM_URL = "https://forms.gle/yruwe4hzyJmEzeti9";
+
+export const committeesList = [
+  {
+    id: "sc-st",
+    shortTitle: "SC / ST Committee",
+    title: "SC / ST Committee",
+    members: [
+      m(1, "Dr. Ravikiran Sukdeo Pagare", "Associate Professor, School of Science", "Chairperson", "7066918581", "ravikiran.pagare@sandipuniversity.edu.in"),
+      m(2, "Dr. Prakash Gajananrao Burade", "Dean - School of Engineering and Technology / Electrical and Electronics Engineering", "Member", "8007722996", "prakash.burade@sandipuniversity.edu.in"),
+      m(3, "Mr. Yogesh Bhawarker", "Assistant Professor - Aero Engineering, School of Engineering and Technology", "Member", "7709105545", "yogesh.bhawarker@sandipuniversity.edu.in"),
+      m(4, "Dr. Chetan Prakash Pattebhadur", "Assistant Professor, School of Computer Sciences and Engineering", "Member", "9730561022", "chetan.pattebahadur@sandipuniversity.edu.in"),
+      m(5, "Mr. Pappu Madhukar Wakle", "Clerk, Administrative", "Member", "9049263310", "pappu.wakle@sandipuniversity.edu.in"),
+      m(6, "Ms. Vaishnavi Shekhar Pawar", "Student – School of Law, LLM", "Member (Student)", "9890462919", "vaishnavipawar009@gmail.com"),
+    ],
+    pdfs: [{ label: "Policy", file: "sc-st-policy.pdf" }],
+    externalLinks: [],
+  },
+  {
+    id: "minority-cell",
+    shortTitle: "Minority Cell",
+    title: "Minority Cell",
+    members: [
+      m(1, "Dr. Nissar Ahmad Reshi", "Associate Professor – School of Science", "Chairperson", "+91 7411564637", "deansci@sandipuniversity.edu.in"),
+      m(2, "Dr. Mohammad Muqeem", "Professor – School of Computer Sciences & Engineering", "Member", "+91 9450022699", "mohammad.muqeem@sandipuniversity.edu.in"),
+      m(3, "Mrs. Rakhee Mehernosh Poonawalla", "Assistant Professor, School of Law", "Member", "+91 8605522242", "rakhee.poonawalla@sandipuniversity.edu.in"),
+      m(4, "Dr. Paresh Vilas Rege", "Director of Sports & Physical Culture", "Member", "+91 9595852255", "paresh.rege@sandipuniversity.edu.in"),
+      m(5, "Dr. Ujvala Sudhir Ulhe", "Librarian", "Member", "+91 9011824988", "ujvala.ulhe@sandipuniversity.edu.in"),
+      m(6, "Mr. Mihir Kumar Jha", "Nodal Officer", "Member", "+91 9545453489", "mihir.jha@sandipuniversity.edu.in"),
+      m(7, "Mr. Milind Vasant Sahane", "Section Officer", "Member", "+91 9372312828", "milind.sahane@sandipuniversity.edu.in"),
+      m(8, "Mr. Ganesh Singh", "", "Student Representative", "+91 8237629627", "Megafrostgaming007@gmail.com"),
+      m(9, "Ms. Khan Naiyyara", "", "Student Representative", "+91 8830202214", "Saher7461@gmail.com"),
+    ],
+    pdfs: [
+      { label: "Policy", file: "minority-policy.pdf" },
+      { label: "Committee Circulars", file: "minority-circular.pdf" },
+    ],
+    externalLinks: [
+      { label: "Grievances Redressal Mechanism", url: GRIEVANCE_MECHANISM_URL },
+    ],
+  },
+  {
+    id: "sgrc",
+    shortTitle: "Student Grievance (SGRC)",
+    title: "Student Grievance Redressal Committee",
+    members: [
+      m(1, "Dr. Ramdas Tukaram Dolas", "Professor, School of Pharmaceutical Sciences", "Chairperson", "+91 9657720340", "ramdas.dolas@sandipuniversity.edu.in"),
+      m(2, "Dr. Prakash Gajananrao Burade", "Dean - School of Engineering and Technology", "Member", "+91 8007722996", "prakash.burade@sandipuniversity.edu.in"),
+      m(3, "Dr. Rupali Jitendra Khaire", "Dean - School of Commerce & Management Studies", "Member", "+91 9423970555", "deanmgt@sandipuniversity.edu.in"),
+      m(4, "Dr. Avinash V. Khambayat", "Professor, School of Science", "Member", "+91 9527654597", "avinash.khambayat@sandipuniversity.edu.in"),
+      m(5, "Dr. Rais Abdul Hamid Khan", "Professor, School of Computer Sciences & Engineering, CSE Department", "Member", "+91 9421636386", "rais.khan@sandipuniversity.edu.in"),
+      m(6, "Anjali Yadav", "School of Pharmaceutical Sciences, B. Pharmacy Final Year", "Student Representative (Special Invitee)", "+91 9321734366", "anjaly18072005@gmail.com"),
+      m(7, "Arti Mate", "School of Law, B.A., LL.B. (Hons) Fifth Year", "Student Representative (Special Invitee)", "+91 9022803389", "artimate313@gmail.com"),
+    ],
+    pdfs: [
+      { label: "Policy", file: "sgrc-policy.pdf" },
+      { label: "Committee Circulars", file: "sgrc-circular.pdf" },
+    ],
+    externalLinks: [
+      { label: "Register Grievance / Complaint Online", url: SGRC_FORM_URL, primary: true },
+    ],
+    sgrcDetails: {
+      email: "student.grievance@sandipuniversity.edu.in",
+      phone: "9657720340",
+      natureIntro:
+        "The following grievances/complaints may be considered in accordance with the University Grants Commission Notification, New Delhi, Dated 11th April, 2023, University Grants Commission (Redressal of Grievances of Students) Regulations, 2023:",
+      natureList: [
+        "Admission related issues",
+        "Documents related issues",
+        "Excess fees",
+        "Scholarship related issues",
+        "Students' amenities",
+        "Unfair practices in evaluation",
+        "Discrimination based on caste/gender",
+        "Harassment",
+        "Other grievances covered under the applicable UGC regulations",
+      ],
+      processSteps: [
+        "The student may approach the Student Grievance Redressal Committee (SGRC) members OR mail the complaint at student.grievance@sandipuniversity.edu.in OR register the complaint on the online Grievance Redressal Portal.",
+        "The Student Grievance Redressal Cell (SGRC) shall fix the date for hearing the complaint.",
+        "The results of the meeting shall be communicated to the student.",
+      ],
+    },
+  },
+  {
+    id: "icc",
+    shortTitle: "ICC / Vishakha",
+    title: "Internal Complaint Committee (ICC) / Vishakha Committee",
+    dedicatedEmail: "icc.Committee@sandipuniversity.edu.in",
+    members: [
+      m(1, "Dr. Rupali Jitendra Khaire", "Professor – SOCMS", "Chairman", "9423970555", "deanmgt@sandipuniversity.edu.in"),
+      m(2, "Dr. Vijay M. Birari", "Controller of Examinations, Sandip University, Nashik", "Member", "9659160109", "coe@sandipuniversity.edu.in"),
+      m(3, "Dr. Sharvari Vishwas Vaidya", "Associate Professor - SOL", "Member", "9209469527", "deanlaw@sandipuniversity.edu.in"),
+      m(4, "Dr. Neetu Saurabh Sharma", "Assistant Professor – SOET, First Year", "Member", "9545258622", "neetu.sharma@sandipuniversity.edu.in"),
+      m(5, "Mr. Sanjay Kumar Yadav", "Assistant Registrar - Sandip University, Nashik", "Member", "9158886002", "aradmin@sandipuniversity.edu.in"),
+      m(6, "Ms. Prajakta Sanjeev Thakur", "Student – SOET", "Member", "9769251947", "prajakta.thakur2003@gmail.com"),
+      m(7, "Ms. Gitanjali Chavan", "Child Education & Human Rights (TISS) - NGO Member", "Member", "9423965152", ""),
+      m(8, "Mr. Pravin Harishchandra Bharati", "Registrar, Sandip University, Nashik", "Member Secretary", "7030935155", "registrar@sandipuniversity.edu.in"),
+    ],
+    pdfs: [
+      { label: "Policy", file: "icc-policy.pdf" },
+      { label: "Committee Circulars", file: "icc-circular.pdf" },
+    ],
+    externalLinks: [
+      { label: "Grievances Redressal Mechanism", url: GRIEVANCE_MECHANISM_URL },
+    ],
+  },
+  {
+    id: "obc-cell",
+    shortTitle: "OBC Cell",
+    title: "OBC Cell",
+    members: [
+      m(1, "Dr. Avinash Vasantrao Khambayat", "Professor – School of Science", "Chairperson", "+91 9527654597", "avinash.khambayat@sandipuniversity.edu.in"),
+      m(2, "Dr. Ujvala Sudhir Ulhe", "Librarian", "Member", "+91 9011824988", "ujvala.ulhe@sandipuniversity.edu.in"),
+      m(3, "Dr. Sandhya Laxmikant Borse", "Associate Professor – SOPS", "Member", "+91 8007122655", "sandhya.borse@sandipuniversity.edu.in"),
+      m(4, "Mr. Nitin Shivaji Mahajan", "Assistant Professor – SOCSE", "Member", "+91 7030296493", "nitin.mahajan@sandipuniversity.edu.in"),
+      m(5, "Mr. Vijay Dattatray Jadhav", "Clerk - Administrative", "Member", "+91 8055960155", "vijay.jadhav@sandipuniversity.edu.in"),
+      m(6, "Ms. Shrushti Sandip Gunjal", "", "Student", "+91 9356055785", ""),
+      m(7, "Mr. Ankit Satish Raut", "", "Student", "+91 7499141360", ""),
+    ],
+    pdfs: [{ label: "Committee Circulars", file: "obc-circular.pdf" }],
+    externalLinks: [],
+  },
+  {
+    id: "staff-grievance",
+    shortTitle: "Staff Grievance",
+    title: "Staff Grievance",
+    members: [
+      m(1, "Prof. (Dr.) Amit Aggrawal", "", "Chairperson", "9967359319", "amit.aggrawal@sandipuniversity.edu.in"),
+      m(2, "Mr. Pravin Bharati", "", "Member Secretary", "7030935155", "pravin.bharati@sandipuniversity.edu.in"),
+      m(3, "Prof. (Dr.) Ramdas Tukaram Dolas", "", "Member", "9657720340", "ramdas.dolas@sandipuniversity.edu.in"),
+      m(4, "Dr. M. Juned Haq", "", "Member", "8174011329", "mohammad.haque@sandipuniversity.edu.in"),
+      m(5, "Mr. Atul Gaware", "", "Member", "7709332487", "atul.gaware@sandipuniversity.edu.in"),
+      m(6, "Dr. Abhishek B. Kakade", "", "Member", "7387774703", "abhishek.kakade@sandipuniversity.edu.in"),
+      m(7, "Mr. Akshay Tajane", "", "Member", "9373395526", "akshay.tajane@sandipuniversity.edu.in"),
+      m(8, "Mr. Mihir Jha", "", "Non-Teaching Member", "9545453489", "akshay.tajane@sandipuniversity.edu.in"),
+      m(9, "Mrs. Rakhee Poonalwala", "", "Member (Legal)", "8605522242", "rakhee.poonawala@sandipuniversity.edu.in"),
+    ],
+    pdfs: [
+      { label: "Policy", file: "staff-grievance-policy.pdf" },
+      { label: "Committee Circulars", file: "staff-grievance-circular.pdf" },
+    ],
+    externalLinks: [],
+  },
+  {
+    id: "womens-grievance",
+    shortTitle: "Women's Grievance",
+    title: "Women’s Grievance Redressal",
+    womensDetails: {
+      aims: "Women Grievance Redressal is intended to preserve and endorse the comfort of all women students and employees of the organization.",
+      objectives: [
+        "Women grievance redressal was established under Act No 20 of 1990 of the Govt of India.",
+        "Women’s grievance redressal is meant to safeguard and promote well-being of all women employees of the institutions.",
+        "It takes care of all complaints on sexual harassment of women at the workplace and action taken for redressal of complaints.",
+        "The cell is responsible for looking into any complaints filed by students & staff about women’s grievances at university.",
+      ],
+      functions: [
+        "To protect the rights of women and any sorts of violence against them.",
+        "To effectively address workplace sexual harassment complaints, assure confidentiality, and assure non-retaliation.",
+        "To educate all students and women employees of the institute about Sexual Harassment at the workplace, its effects, and laws against it.",
+        "To provide a platform for listening to complaints and redressal of grievance.",
+        "To equip the female students, faculty, and staff members with knowledge of their legal rights.",
+        "To help in knowing the importance of good health and nutrition and facilities available for them.",
+      ],
+      procedure: [
+        "Any women employee or female student will have the right to lodge a complaint concerning sexual harassment against a male student or the employee of the institute by writing a letter or putting the complaint in the complaint box which is placed in the institute office.",
+        "The complaint box will be opened once in a week by the coordinator of the cell and the complaint is to be informed to the chairman and vice chairman of the cell.",
+        "The complaint will be afforded full confidentiality at this stage.",
+        "After receiving the complaint, the chairman shall convene the meeting of the committee.",
+        "The chairman will appoint investigation committee, Coordinator will convene the meetings.",
+        "The investigation committee shall then decide the course of action to proceed.",
+        "The complaint will stand dropped if in accordance to the committee the complaint has not been able to disclose prima-facie an offence of sexual harassment by complainer / her representative.",
+        "In case the investigation committee decides to proceed with the complaint, the wishes of the complainer shall be ascertained and if the complainer wishes that a warning will suffice then alleged offender shall be called to the meeting of the committee, heard and if satisfied that a warning is just and proper, he will be warned about his behavior and non-occurrence of it.",
+        "In case the complainer requests that the complaint should be proceeded with beyond mere a warning, the same may be proceeded with in the manner prescribed hereafter.",
+      ],
+    },
+    members: [
+      m(1, "Dr. Rupali J. Khaire", "Professor/Dean - SOCMS", "Chairperson", "9423970555", "deanmgt@sandipuniversity.edu.in"),
+      m(2, "Dr. Prajakta Pavan Shirke", "Assistant Professor – SOCSE", "Member", "9922382299", "prajakta.shirke@sandipuniversity.edu.in"),
+      m(3, "Dr. Ujvala Sudhir Ulhe", "Librarian – Sandip University", "Member", "9011824988", "library@sandipuniversity.edu.in"),
+      m(4, "Mrs. Rakhee M. Poonawalla", "Assistant Professor - SOL", "Member", "8605522242", "rakhi.poonawalla@sandipuniversity.edu.in"),
+      m(5, "Ms. Neetu Murari Sharma", "Assistant Professor – SOET, First Year Engg.", "Member", "9545258622", "neetu.sharma@sandipuniversity.edu.in"),
+    ],
+    pdfs: [
+      { label: "Policy", file: "womens-grievance-policy.pdf" },
+      { label: "Committee Circulars", file: "womens-grievance-circular.pdf" },
+    ],
+    externalLinks: [
+      { label: "Grievances Redressal Mechanism", url: GRIEVANCE_MECHANISM_URL },
+    ],
+  },
+  {
+    id: "anti-ragging-committee",
+    shortTitle: "Anti-Ragging Committee",
+    title: "Anti-Ragging Committee",
+    members: [
+      m(1, "Dr. Vishal Narayanrao Sulakhe", "Professor, School of Engineering and Technology - Mechanical Engineering", "Chairperson", "9764775244", "hodmechanical@sandipuniversity.edu.in"),
+      m(2, "Dr. Ramdas Tukaram Dolas", "Professor, School of Pharmaceutical Sciences", "Member", "9657720340", "ramdas.dolas@sandipuniversity.edu.in"),
+      m(3, "Dr. Abhishek Bhivaji Kakade", "Assistant Professor, School of Science", "Member", "7387774703", "abhishek.kakade@sandipuniversity.edu.in"),
+      m(4, "Dr. Amit Aggrawal", "Professor, School of Commerce & Management Sciences", "Member", "9967359319", "amit.aggrawal@sandipuniversity.edu.in"),
+      m(5, "Mr. Atul Babasaheb Gaware", "Assistant Professor, School of Law", "Member", "7709332487", "atul.gaware@sandipuniversity.edu.in"),
+      m(6, "Mr. Yogesh Bhawarker", "Assistant Professor - School of Engineering and Technology – Aero Engineering", "Member", "7709105545", "yogesh.bhawarker@sandipuniversity.edu.in"),
+      m(7, "Dr. P. Sivaram", "Professor - School of Computer Sciences and Engineering", "Member", "9787204086", "sivaram.pomnusamy@sandipuniversity.edu.in"),
+    ],
+    pdfs: [
+      { label: "Policy", file: "anti-ragging-policy.pdf" },
+      { label: "Committee Circulars", file: "anti-ragging-circular.pdf" },
+      { label: "Undertaking", file: "anti-ragging-undertaking.pdf" },
+      { label: "Anti-Ragging Committee 2024-25", file: "anti-ragging-2024-25.pdf" },
+    ],
+    externalLinks: [
+      { label: "Grievances Redressal Mechanism", url: GRIEVANCE_MECHANISM_URL },
+    ],
+  },
+  {
+    id: "anti-ragging-squad",
+    shortTitle: "Anti-Ragging Squad",
+    title: "Anti-Ragging Squad",
+    members: [
+      m(1, "Dr. Mahendra Devidas Shinde", "Professor, School of Engineering and Technology / First Year Engineering", "Chairperson", "9420600626", "mahendra.shinde@sandipuniversity.edu.in"),
+      m(2, "Dr. Gautam Anand", "Assistant Professor, School of Engineering and Technology of Biotechnology", "Member", "8756871131", "gautam.anand@sandipuniversity.edu.in"),
+      m(3, "Dr. Kiran Thakur", "Assistant Professor, School of Science", "Member", "8219153944", "kiran.thakur@sandipuniversity.edu.in"),
+      m(4, "Dr. Prashik Bhimrao Dudhe", "Associate Professor, School of Pharmaceutical Sciences", "Member", "9730446797", "prashik.dudhe@sandipuniversity.edu.in"),
+      m(5, "Mr. Ganesh Ramesh Gadekar", "Assistant Professor, School of Law", "Member", "9922872494", "ganesh.gadekar@sandipuniversity.edu.in"),
+      m(6, "Dr. Prajakta Anant Jadhav", "Associate Professor, School of Computer Sciences and Engineering", "Member", "9923828299", "prajakta.shirke@sandipuniversity.edu.in"),
+      m(7, "Mr. Rahul Yashwant Patil", "Assistant Professor, School of Computer Sciences and Engineering", "Member", "8329933855", "rahul.patill1@sandipuniversity.edu.in"),
+      m(8, "Mr. Yash Uttam Jagtap", "Assistant Professor, School of Design", "Member", "9767802672", "yash.jagtap@sandipuniversity.edu.in"),
+      m(9, "Mr. Pappu Madhukar Wakle", "Clerk, Administrative", "Member", "9049263310", "pappu.wakle@sandipuniversity.edu.in"),
+    ],
+    pdfs: [],
+    externalLinks: [],
+  },
+  {
+    id: "sedg-cell",
+    shortTitle: "SEDG Cell",
+    title: "Socio-Economically Disadvantaged Groups Cell",
+    noContactColumn: true,
+    members: [
+      m(1, "Prof. (Dr.) Rajendra Sinha", "Vice Chancellor", "Chairperson"),
+      m(2, "Prof. Pravin Bharti", "Registrar (I/C)", "Member Secretary"),
+      m(3, "Dr. Prakash G. Burade", "Associate Dean, School of Engineering & Technology", "Member"),
+      m(4, "Dr. Nissar Reshi", "Dean, School of Science", "Member"),
+      m(5, "Dr. Abhijeet Kulkarni", "Dean, School of Pharmaceutical Sciences", "Member"),
+      m(6, "Dr. Pawan R. Bhaladhare", "Associate Dean, School of Computer Sciences and Engineering", "Member"),
+      m(7, "Dr. Rupali Jitendra Khaire", "Dean, School of Commerce and Management Studies", "Member"),
+      m(8, "Dr. Sharvari V. Vaidya", "Dean (I/C), School of Law", "Member"),
+      m(9, "Dr. Vijay M. Birari", "COE", "Member"),
+    ],
+    pdfs: [],
+    externalLinks: [],
+  },
+  {
+    id: "equity-committee",
+    shortTitle: "Equity Committee",
+    title: "Equity Committee",
+    members: [
+      m(1, "Prof. Dr. Pawan Bhaladhare", "Vice-Chancellor", "Chairperson", "9545453250", "vc@sandipuniversity.edu.in"),
+      m(2, "Dr. Prakash Burade", "Professor and Associate Dean, SoET", "Member", "8007722996", "prakash.burade@sandipuniversity.edu.in"),
+      m(3, "Dr. Vaibhav Sonje", "Professor and Associate Dean, SoCSA", "Member", "9890475887", "vaibhav.sonaje@sandipuniversity.edu.in"),
+      m(4, "Dr. Shilpi Agarwal", "Professor, SoCMS", "Member", "9967359477", "shilpi.agarwal@sandipuniversity.edu.in"),
+      m(5, "Mr. Pappu Wakle", "Clerk", "Member", "9049263310", "pappu.wakle@sandipuniversity.edu.in"),
+      m(6, "Mr. Satish Pundalik Raut", "Representative from Civil Society", "Member (Civil Society)", "9763950197", "satishraut10011970@gmail.com"),
+      m(7, "Mr. Dinesh Gulabrao Ahire", "Representative from Civil Society", "Member (Civil Society)", "9403407654", "dineshahire@gmail.com"),
+      m(8, "Mr. Ankit Raut", "B.Sc. Microbiology, Third Year", "Member (Special Invitee)", "7499141360", "ankitraut6453@gmail.com"),
+      m(9, "Mitali Pawara", "BA LLB Hons, Third Year", "Member (Special Invitee)", "9321846625", "mitalipawara0@gmail.com"),
+      m(10, "Dr. Ravikiran Pagare", "Associate Professor, SoS", "Member Secretary", "7066918581", "ravikiran.pagare@sandipuniversity.edu.in"),
+    ],
+    pdfs: [
+      { label: "Policy", file: "equity-policy.pdf" },
+      { label: "Committee Circulars", file: "equity-circular.pdf" },
+    ],
+    externalLinks: [],
+  },
+];

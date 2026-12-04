@@ -1,0 +1,201 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap");
+
+/* Footer styles. Same colours as the site: maroon-black #14060a, red #c8102e. */
+.hpf, .hpf * { font-family: "Archivo", "Poppins", system-ui, sans-serif !important; }
+.hpf { background: #14060a; color: rgba(255, 255, 255, 0.72); border-radius: 22px 22px 0 0; margin-top: 0; overflow: hidden; }
+.hpf__wrap { max-width: 1600px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.hpf__grid { display: grid; gap: 2.5rem 2rem; padding-block: clamp(3rem, 6vw, 5rem); grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .hpf__grid { grid-template-columns: 1.6fr repeat(3, 1fr) 1.4fr; } }
+.hpf__brand { grid-column: 1 / -1; display: grid; gap: 1rem; align-content: start; }
+@media (min-width: 900px) { .hpf__brand { grid-column: auto; } }
+.hpf__brand img { width: 14rem; height: auto; padding: 0.5rem; background: #fff; border-radius: 8px; }
+.hpf__brand p { max-width: 34ch; line-height: 1.6; font-size: 0.9375rem; }
+.hpf__social { display: flex; gap: 0.6rem; }
+.hpf__social a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #fff; transition: background-color 0.2s, transform 0.2s; }
+.hpf__social a:hover { background: #c8102e; transform: translateY(-2px); }
+.hpf__social svg { width: 1rem; height: 1rem; }
+.hpf__col h3 { margin: 0 0 1rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+.hpf__col ul { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.hpf a { color: inherit; text-decoration: none; }
+.hpf__col a, .hpf__legal a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s, color 0.2s; }
+.hpf__col a:hover, .hpf__legal a:hover { color: #fff; background-size: 100% 1px; }
+.hpf a:focus-visible, .hpf button:focus-visible { outline: 3px solid #ff5a70; outline-offset: 3px; border-radius: 4px; }
+.hpf__contact li { display: flex; gap: 0.75rem; align-items: flex-start; }
+.hpf__contact svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.3rem; color: #ff5a70; }
+.hpf__contact address { font-style: normal; line-height: 1.55; }
+.hpf__bar { border-top: 1px solid rgba(200, 16, 46, 0.45); }
+.hpf__barinner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding-block: 1.25rem; font-size: 0.875rem; }
+.hpf__legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.hpf__barinner button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; color: #fff; background: none; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.hpf__barinner button:hover { background: #fff; color: #14060a; }
+.hpf__barinner button svg { width: 0.8rem; height: 0.8rem; }
+/* ===== Footer link markers =====
+   Paste at the end of footer.css.
+   Adds a small red chevron before every link in Quick Links, Useful Links
+   and Explore. Contact Us is skipped because it already has icons.
+   Long items (RTI, UNIFEST) wrap neatly under the text, not under the marker. */
+
+.hpf__col:not(.hpf__contact) ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hpf__col:not(.hpf__contact) li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.hpf__col:not(.hpf__contact) li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid #e11d2e;
+  border-right: 2px solid #e11d2e;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hover: marker slides right, link turns red */
+.hpf__col:not(.hpf__contact) li:hover::before {
+  transform: translateX(3px) rotate(45deg);
+}
+
+.hpf__col:not(.hpf__contact) li a {
+  transition: color 0.2s ease;
+}
+
+.hpf__col:not(.hpf__contact) li a:hover,
+.hpf__col:not(.hpf__contact) li a:focus-visible {
+  color: #ff4d5a;
+}
+
+/* Items without a page yet: no hover movement */
+.hpf__col:not(.hpf__contact) li:has(> span):hover::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hpf__col:not(.hpf__contact) li::before,
+  .hpf__col:not(.hpf__contact) li a {
+    transition: none;
+  }
+}
+/* ---------- Scrolling name strip (replace the old .hpf__marquee block in footer.css) ---------- */
+.hpf__marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 0 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  /* soft fade at both edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.hpf__marquee-row {
+  display: flex;
+  width: max-content;
+}
+.hpf__marquee-row--name {
+  animation: hpf-marquee-left 45s linear infinite;
+}
+.hpf__marquee-row--tags {
+  margin-top: 14px;
+  animation: hpf-marquee-right 38s linear infinite;
+}
+
+/* pause both rows on hover */
+.hpf__marquee:hover .hpf__marquee-row {
+  animation-play-state: paused;
+}
+
+.hpf__marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* ---- big name ---- */
+.hpf__marquee-word {
+  padding: 0 26px;
+  font-size: clamp(36px, 6.5vw, 88px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease;
+}
+
+/* solid words: red gradient fill */
+.hpf__marquee-word--solid {
+  background: linear-gradient(90deg, #ff3b55 0%, #c8102e 55%, #ff6b5e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* outline words: thin outline that fills in on hover */
+.hpf__marquee-word--outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+}
+.hpf__marquee-word--outline:hover {
+  color: rgba(255, 255, 255, 0.92);
+  -webkit-text-stroke-color: transparent;
+}
+
+/* gold star between the names, slowly spinning */
+.hpf__marquee-star {
+  flex-shrink: 0;
+  display: inline-block;
+  font-size: clamp(20px, 3vw, 40px);
+  color: #f6c531;
+  line-height: 1;
+  animation: hpf-spin 8s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(246, 197, 49, 0.45));
+}
+
+/* ---- small tagline row (moves the other way) ---- */
+.hpf__marquee-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px;
+  font-size: clamp(11px, 1.1vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.55);
+}
+.hpf__marquee-tag::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #c8102e;
+}
+
+/* each row is rendered twice; sliding by half its width makes the loop seamless */
+@keyframes hpf-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes hpf-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes hpf-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hpf__marquee-row,
+  .hpf__marquee-star {
+    animation: none;
+  }
+}
