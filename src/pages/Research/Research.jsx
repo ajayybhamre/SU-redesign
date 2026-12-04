@@ -9,7 +9,7 @@ import SEO from "../../components/SEO/SEO";
 import seoData from "../../components/SEO/seoData";
 import Breadcrumb from "../../components/Breadcrumb/Breadcrumb";
 
-import researchBanner from "../../assets/images/campus-life/campus/campus-1.jpg";
+import researchBanner from "../../assets/images/research-banner.webp";
 
 import tabData from "./tabData";
 import OverviewTab from "./tabs/OverviewTab";

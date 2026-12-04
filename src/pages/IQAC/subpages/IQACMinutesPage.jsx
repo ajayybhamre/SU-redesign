@@ -1,42 +1,64 @@
 import { useState } from "react";
-import { FileText, Download, Calendar, Filter } from "lucide-react";
-import IQACSubPageLayout from "../components/IQACSubPageLayout";
-import IQACSidebarNav from "../components/IQACSidebarNav";
-import seoData from "../../../components/SEO/seoData";
+import {
+  HiOutlineDocumentArrowDown,
+  HiOutlineArrowTopRightOnSquare,
+} from "react-icons/hi2";
+import IQACResponsiveTable from "../components/IQACResponsiveTable";
 
 const meetingMinutesArchive = [
   {
-    academicYear: "2024–25",
-    title: "IQAC Committee Meeting Proceedings — Q4 2024",
-    date: "December 10, 2024",
-    summary: "Approval of AAA internal audit reports, review of outcome-based syllabus updates, and NIRF data submission checklist.",
-    status: "Approved & Minuted",
-    fileSize: "850 KB",
+    srNo: "1.",
+    academicYear: "2024-25",
+    document: "Minutes of Meeting and Action Taken Report",
+    pdfUrl: "/pdf/iqac/mom/2024-25.pdf",
   },
   {
-    academicYear: "2024–25",
-    title: "IQAC Committee Meeting Proceedings — Q3 2024",
-    date: "September 18, 2024",
-    summary: "Review of 360° stakeholder feedback report, green campus audit initiatives, and seed grant approvals for research projects.",
-    status: "Approved & Minuted",
-    fileSize: "920 KB",
+    srNo: "2.",
+    academicYear: "2023-24",
+    document: "Minutes of Meeting and Action Taken Report",
+    pdfUrl: "/pdf/iqac/mom/2023-24.pdf",
   },
   {
-    academicYear: "2023–24",
-    title: "IQAC Committee Meeting Proceedings — Q4 2023",
-    date: "December 15, 2023",
-    summary: "Finalization of AQAR 2022-23 submission to NAAC portal, faculty development program schedules, and examination review.",
-    status: "Approved & Minuted",
-    fileSize: "1.1 MB",
+    srNo: "3.",
+    academicYear: "2022-23",
+    document: "Minutes of Meeting and Action Taken Report",
+    pdfUrl: "/pdf/iqac/mom/2022-23.pdf",
   },
   {
-    academicYear: "2023–24",
-    title: "IQAC Committee Meeting Proceedings — Q2 2023",
-    date: "June 20, 2023",
-    summary: "Curriculum revision guidelines for engineering & pharmacy schools, CBCS credit structure alignment, and MoUs.",
-    status: "Approved & Minuted",
-    fileSize: "980 KB",
+    srNo: "4.",
+    academicYear: "2021-22",
+    document: "Minutes of Meeting and Action Taken Report",
+    pdfUrl: "/pdf/iqac/mom/2021-22.pdf",
   },
+  {
+    srNo: "5.",
+    academicYear: "2020-21",
+    document: "Minutes of Meeting and Action Taken Report",
+    pdfUrl: "/pdf/iqac/mom/2020-21.pdf",
+  },
+  {
+    srNo: "6.",
+    academicYear: "2019-20",
+    document: "Minutes of Meeting and Action Taken Report",
+    pdfUrl: "/pdf/iqac/mom/2019-20.pdf",
+  },
+];
+
+const yearFilters = [
+  "all",
+  "2024-25",
+  "2023-24",
+  "2022-23",
+  "2021-22",
+  "2020-21",
+  "2019-20",
+];
+
+const columns = [
+  { key: "srNo", label: "Sr. No." },
+  { key: "academicYear", label: "Academic Year" },
+  { key: "documents", label: "Documents" },
+  { key: "link", label: "Link" },
 ];
 
 export default function IQACMinutesPage() {
@@ -45,88 +67,73 @@ export default function IQACMinutesPage() {
   const filteredMinutes =
     selectedYear === "all"
       ? meetingMinutesArchive
-      : meetingMinutesArchive.filter((item) => item.academicYear === selectedYear);
+      : meetingMinutesArchive.filter(
+          (item) => item.academicYear === selectedYear
+        );
+
+  const rows = filteredMinutes.map((item) => ({
+    srNo: (
+      <span className="font-semibold text-red-600 whitespace-nowrap">
+        {item.srNo}
+      </span>
+    ),
+    academicYear: (
+      <span className="font-semibold text-gray-900 dark:text-white whitespace-nowrap">
+        {item.academicYear}
+      </span>
+    ),
+    documents: (
+      <span className="font-medium text-gray-800 dark:text-gray-200">
+        {item.document}
+      </span>
+    ),
+    link: (
+      <a
+        href={item.pdfUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-red-600 hover:text-red-700 transition-colors"
+      >
+        <HiOutlineDocumentArrowDown className="w-4 h-4" />
+        Click Here
+        <HiOutlineArrowTopRightOnSquare className="w-3.5 h-3.5" />
+      </a>
+    ),
+  }));
 
   return (
-    <IQACSubPageLayout
-      seo={seoData.iqacMinutes}
-      badge="OFFICIAL PROCEEDINGS ARCHIVE"
-      title="Minutes of IQAC Meetings"
-      subtitle="Official decision archives, resolutions, action taken reports (ATR), and downloadable proceedings of quarterly IQAC committee meetings."
-      hideSubNav={true}
-    >
-      <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left Sidebar Column */}
-        <div className="lg:col-span-4 w-full order-2 lg:order-1">
-          <IQACSidebarNav />
-        </div>
-
-        {/* Right Main Content Column */}
-        <div className="lg:col-span-8 space-y-8 order-1 lg:order-2">
-          {/* Filter Pills */}
-          <div className="flex items-center gap-3">
-            <Filter size={16} className="text-[#C8102E]" />
-            <span className="text-xs font-bold text-gray-500 uppercase tracking-wider font-mono">Academic Year:</span>
-            {["all", "2024–25", "2023–24"].map((year) => (
-              <button
-                key={year}
-                onClick={() => setSelectedYear(year)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-                  selectedYear === year
-                    ? "bg-[#C8102E] text-white"
-                    : "bg-white dark:bg-[#201C18] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300"
-                }`}
-              >
-                {year === "all" ? "All Years" : year}
-              </button>
-            ))}
-          </div>
-
-          {/* Minutes List */}
-          <div className="space-y-4">
-            {filteredMinutes.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-white dark:bg-[#201C18] rounded-2xl p-6 border border-stone-200/80 dark:border-stone-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-900/50 flex items-center justify-center text-[#C8102E] flex-shrink-0">
-                    <FileText size={22} />
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-mono">
-                        AY {item.academicYear}
-                      </span>
-                      <span className="text-xs text-gray-400 font-mono flex items-center gap-1">
-                        <Calendar size={12} /> {item.date}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] mb-2">{item.title}</h3>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">{item.summary}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 flex-shrink-0">
-                  <a
-                    href="#download"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert(`Downloading official proceedings: ${item.title}`);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#C8102E] border border-red-200 dark:border-red-900 font-bold text-xs hover:bg-[#C8102E] hover:text-white transition-all shadow-xs"
-                  >
-                    <Download size={14} />
-                    <span>Download PDF</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+    <div className="space-y-8">
+      <div>
+        <span className="text-red-600 font-semibold uppercase tracking-[3px] text-sm">
+          Official Proceedings Archive
+        </span>
+        <h3 className="mt-3 font-bold text-2xl text-gray-900 dark:text-white mb-4">
+          Minutes of Meeting
+        </h3>
+        <p className="text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+          Official Internal Quality Assurance Cell (IQAC) Minutes of Meeting and
+          Action Taken Reports organised by academic year.
+        </p>
       </div>
-    </IQACSubPageLayout>
+
+      <div className="flex flex-wrap gap-2">
+        {yearFilters.map((year) => (
+          <button
+            key={year}
+            type="button"
+            onClick={() => setSelectedYear(year)}
+            className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+              selectedYear === year
+                ? "bg-black dark:bg-white text-white dark:text-black shadow-md"
+                : "bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700"
+            }`}
+          >
+            {year === "all" ? "All Years" : year}
+          </button>
+        ))}
+      </div>
+
+      <IQACResponsiveTable columns={columns} rows={rows} />
+    </div>
   );
 }

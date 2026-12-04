@@ -1,208 +1,140 @@
-import { motion } from "framer-motion";
 import {
-  Compass,
-  GraduationCap,
-  Building2,
-  Users,
-  Microscope,
-  CheckCircle2,
-  Target,
-  ShieldCheck,
-  Quote,
-} from "lucide-react";
-import IQACSubPageLayout from "../components/IQACSubPageLayout";
-import IQACSidebarNav from "../components/IQACSidebarNav";
-import seoData from "../../../components/SEO/seoData";
+  HiOutlineAcademicCap,
+  HiOutlineBuildingOffice2,
+  HiOutlineUserGroup,
+  HiOutlineComputerDesktop,
+  HiOutlineClipboardDocumentCheck,
+  HiOutlineArrowTrendingUp,
+  HiOutlineLightBulb,
+} from "react-icons/hi2";
 import aboutImg from "../../../assets/images/about-entrance.jpg";
+
+const focusAreas = [
+  {
+    icon: HiOutlineAcademicCap,
+    title: "Academic Development",
+    text: "New curriculum commencement, NEP-2020 rollout, and employer-driven course modifications.",
+  },
+  {
+    icon: HiOutlineBuildingOffice2,
+    title: "Administrative Development",
+    text: "Administrative domain recommendations and valuable inputs to Governing Body and Board of Management.",
+  },
+  {
+    icon: HiOutlineUserGroup,
+    title: "Faculty Development",
+    text: "Qualification up-gradation, conference & seminar sponsorships, seed money, and research funding.",
+  },
+  {
+    icon: HiOutlineComputerDesktop,
+    title: "Infrastructure & IT Facilities",
+    text: "Development of physical infrastructure, IT facility upgrades, and rich library knowledge resources.",
+  },
+  {
+    icon: HiOutlineClipboardDocumentCheck,
+    title: "Academic Audits",
+    text: "Executing audits to bridge curriculum gaps through Value Addition, Skill Development & Certification programs.",
+  },
+  {
+    icon: HiOutlineArrowTrendingUp,
+    title: "Student Progression",
+    text: "Nurturing placement outcomes, higher education pathways, competitive exams, and entrepreneurial startups.",
+  },
+];
 
 export default function IQACAboutPage() {
   return (
-    <IQACSubPageLayout
-      seo={seoData.iqacAbout}
-      badge="STATUTORY FRAMEWORK & QUALITY GOVERNANCE"
-      title="About Internal Quality Assurance Cell (IQAC)"
-      subtitle="Quality, academic excellence and continuous improvement."
-      hideSubNav={true}
-    >
-      <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        
-        {/* Left Sidebar Column */}
-        <div className="lg:col-span-4 w-full order-2 lg:order-1">
-          <IQACSidebarNav />
+    <div className="space-y-16">
+      {/* Overview split */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span className="text-red-600 font-semibold uppercase tracking-[3px] text-sm">
+            Official Mandate
+          </span>
+          <h3 className="mt-4 text-2xl md:text-4xl font-bold text-gray-900 dark:text-white">
+            About IQAC
+          </h3>
+          <p className="mt-5 text-sm text-gray-600 dark:text-gray-300 leading-8 text-justify">
+            IQAC is one of the body that plays vital role in overall development
+            of the University. It strengthens the academic domain as well as
+            suggests the modification in administrative domain. This cell
+            forecasts the need of industry and society and provides the valuable
+            inputs to various statutory bodies like Governing Body and Board of
+            Management. The recommendations given by IQAC includes the
+            commencement of new curriculums, modifications in the existing
+            curriculum to cater to the need of employers, implementation of ‘New
+            Education Policy (NEP) – 2020’ for all the programs offered by
+            University. The faculty development strategies also come under the
+            purview of this committee that includes qualification up-gradation,
+            promotion in service, sponsorship for attending the conferences,
+            workshops, seminars, research funding, seed money for research etc.
+            The committee also suggests the development of infrastructure,
+            up-gradation of IT facilities, availability of rich knowledge
+            resources in library etc. In addition, this committee executes the
+            academic audits that helps to identify the gaps in curriculum which
+            converges to Value Addition Program, skill based programs, global
+            certification programs and entrepreneurship development programs.
+            This initiative nurtures the progression of students in terms of
+            placement, higher studies, competitive examinations and start ups.
+          </p>
         </div>
 
-        {/* Right Main Content Column */}
-        <div className="lg:col-span-8 space-y-10 order-1 lg:order-2">
-          
-          {/* Top Campus Visual Feature Card */}
-          <div className="relative rounded-2xl overflow-hidden border border-gray-200/80 dark:border-gray-800 shadow-md bg-white dark:bg-[#1E1B18] p-2">
-            <img
-              src={aboutImg}
-              alt="Sandip University Quality Governance"
-              className="w-full h-56 sm:h-64 object-cover rounded-xl"
-            />
-            <div className="p-3.5 flex items-center justify-between">
-              <div>
-                <h4 className="text-xs sm:text-sm font-extrabold text-[#1C1917] dark:text-[#F5F2EB]">
-                  Sandip University Campus
-                </h4>
-                <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                  Statutory NAAC & UGC Quality Sustenance Unit
-                </p>
-              </div>
-              <div className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 flex items-center justify-center text-[#C8102E] flex-shrink-0">
-                <ShieldCheck size={18} />
-              </div>
-            </div>
-          </div>
-
-          {/* Official Content Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="bg-white dark:bg-[#1E1B18] rounded-3xl p-6 sm:p-8 border border-gray-200/80 dark:border-gray-800 shadow-xs"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#C8102E]" />
-              <span className="text-xs font-mono font-bold text-[#C8102E] uppercase tracking-widest">
-                Official Overview
-              </span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1C1917] dark:text-[#F5F2EB] tracking-tight leading-snug mb-6">
-              About Internal Quality Assurance Cell (IQAC)
-            </h2>
-
-            <div className="prose prose-stone dark:prose-invert max-w-none space-y-5 text-gray-700 dark:text-gray-300 text-base leading-relaxed">
-              <p>
-                In accordance with National Assessment and Accreditation Council (NAAC) guidelines, the <strong>Internal Quality Assurance Cell (IQAC)</strong> at Sandip University was established to ensure continuous operational excellence, academic vigor, administrative transparency, and post-accreditation quality sustenance.
-              </p>
-              <p>
-                IQAC functions as an active advisory and administrative node, facilitating curriculum benchmarks, faculty skill upgrades, outcome-based education (OBE), stakeholder feedback analysis, and institutional research ecosystem development across all constituent schools.
-              </p>
-            </div>
-
-            {/* Quality Policy Statement Box */}
-            <div className="mt-8 p-6 rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/90 dark:border-amber-900/50 shadow-2xs relative">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 flex items-center justify-center flex-shrink-0">
-                  <Quote size={20} />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#92400E] dark:text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-2">
-                    <Compass size={16} />
-                    <span>Quality Policy Statement</span>
-                  </h4>
-                  <p className="text-sm sm:text-base text-gray-800 dark:text-gray-200 italic font-medium leading-relaxed">
-                    "Sandip University is dedicated to delivering world-class higher education through continuous quality monitoring, outcome-driven learning frameworks, faculty empowerment, interdisciplinary research, and statutory compliance with national standards."
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Content Highlight Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <div className="mb-6">
-              <span className="text-xs font-mono font-bold text-[#C8102E] uppercase tracking-widest block mb-1">
-                Key Operational Highlights
-              </span>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#1C1917] dark:text-[#F5F2EB]">
-                Core Quality Focus Areas
-              </h3>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-5">
-              {/* Card 1 */}
-              <div className="bg-white dark:bg-[#1E1B18] rounded-2xl p-5 border border-gray-200/80 dark:border-gray-800 shadow-2xs hover:border-red-200 dark:hover:border-red-900/50 transition-all duration-200">
-                <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 flex items-center justify-center mb-3">
-                  <GraduationCap size={20} />
-                </div>
-                <h4 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] mb-1.5">
-                  Academic Development
-                </h4>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Curriculum benchmarking, outcome-based education (OBE), and continuous quality monitoring across constituent schools.
-                </p>
-              </div>
-
-              {/* Card 2 */}
-              <div className="bg-white dark:bg-[#1E1B18] rounded-2xl p-5 border border-gray-200/80 dark:border-gray-800 shadow-2xs hover:border-amber-200 dark:hover:border-amber-900/50 transition-all duration-200">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-3">
-                  <Building2 size={20} />
-                </div>
-                <h4 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] mb-1.5">
-                  Administrative Development
-                </h4>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Enhancing operational excellence, administrative clarity, transparency, and statutory governance.
-                </p>
-              </div>
-
-              {/* Card 3 */}
-              <div className="bg-white dark:bg-[#1E1B18] rounded-2xl p-5 border border-gray-200/80 dark:border-gray-800 shadow-2xs hover:border-red-200 dark:hover:border-red-900/50 transition-all duration-200">
-                <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 flex items-center justify-center mb-3">
-                  <Users size={20} />
-                </div>
-                <h4 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] mb-1.5">
-                  Faculty Development
-                </h4>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Facilitating faculty skill upgrades, teaching methodology enhancement, and academic empowerment.
-                </p>
-              </div>
-
-              {/* Card 4 */}
-              <div className="bg-white dark:bg-[#1E1B18] rounded-2xl p-5 border border-gray-200/80 dark:border-gray-800 shadow-2xs hover:border-amber-200 dark:hover:border-amber-900/50 transition-all duration-200">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-3">
-                  <Microscope size={20} />
-                </div>
-                <h4 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] mb-1.5">
-                  Infrastructure & IT Facilities
-                </h4>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Upgrading laboratory facilities, learning resources, and supporting the institutional research ecosystem.
-                </p>
-              </div>
-
-              {/* Card 5 */}
-              <div className="bg-white dark:bg-[#1E1B18] rounded-2xl p-5 border border-gray-200/80 dark:border-gray-800 shadow-2xs hover:border-red-200 dark:hover:border-red-900/50 transition-all duration-200">
-                <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 text-[#C8102E] dark:text-red-400 flex items-center justify-center mb-3">
-                  <CheckCircle2 size={20} />
-                </div>
-                <h4 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] mb-1.5">
-                  Academic Audits
-                </h4>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Periodic internal and external quality audits across syllabi, examination processes, and departments.
-                </p>
-              </div>
-
-              {/* Card 6 */}
-              <div className="bg-white dark:bg-[#1E1B18] rounded-2xl p-5 border border-gray-200/80 dark:border-gray-800 shadow-2xs hover:border-amber-200 dark:hover:border-amber-900/50 transition-all duration-200">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-3">
-                  <Target size={20} />
-                </div>
-                <h4 className="text-base font-bold text-[#1C1917] dark:text-[#F5F2EB] mb-1.5">
-                  Student Progression
-                </h4>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Tracking learner growth, stakeholder feedback analysis, and continuous post-accreditation quality sustenance.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
+        <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-slate-700">
+          <img
+            src={aboutImg}
+            alt="Sandip University Quality Governance"
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
         </div>
-
       </div>
-    </IQACSubPageLayout>
+
+      {/* Core Objective & Commitment */}
+      <div className="bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl px-6 py-10 md:px-12 md:py-14 text-center shadow-md">
+        <div className="w-14 h-14 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mx-auto mb-6">
+          <HiOutlineLightBulb className="text-red-600 w-6 h-6" />
+        </div>
+        <span className="text-red-600 font-semibold uppercase tracking-[3px] text-sm">
+          Core Objective &amp; Commitment
+        </span>
+        <p className="mt-5 text-gray-900 dark:text-white text-xl md:text-2xl font-semibold leading-snug max-w-3xl mx-auto">
+          Nurturing student progression in placements, higher studies,
+          competitive examinations, and startups through outcome-based
+          continuous quality enhancement.
+        </p>
+      </div>
+
+      {/* Core Focus Areas */}
+      <div>
+        <span className="text-red-600 font-semibold uppercase tracking-[3px] text-sm">
+          Key Dimensions
+        </span>
+        <h3 className="mt-3 font-bold text-2xl text-gray-900 dark:text-white mb-6">
+          Core Focus Areas
+        </h3>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {focusAreas.map((area) => {
+            const Icon = area.icon;
+            return (
+              <div
+                key={area.title}
+                className="bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6"
+              >
+                <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-4">
+                  <Icon className="text-red-600 w-6 h-6" />
+                </div>
+                <h4 className="font-bold text-gray-900 dark:text-white mb-2">
+                  {area.title}
+                </h4>
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-6">
+                  {area.text}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
   );
 }

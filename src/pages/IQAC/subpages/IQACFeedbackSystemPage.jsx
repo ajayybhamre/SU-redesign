@@ -1,129 +1,187 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  GraduationCap,
-  HeartHandshake,
-  Briefcase,
-  Users,
-  Building2,
-  Sparkles,
-} from "lucide-react";
-import IQACSubPageLayout from "../components/IQACSubPageLayout";
-import IQACSidebarNav from "../components/IQACSidebarNav";
-import seoData from "../../../components/SEO/seoData";
-import FeedbackCard from "../components/FeedbackCard";
-import AcademicYearPill from "../components/AcademicYearPill";
+  HiOutlineAcademicCap,
+  HiOutlineHeart,
+  HiOutlineBriefcase,
+  HiOutlineUserGroup,
+  HiOutlineBuildingOffice2,
+  HiOutlineArrowRight,
+  HiOutlineDocumentArrowDown,
+  HiOutlineArrowTopRightOnSquare,
+} from "react-icons/hi2";
+import IQACResponsiveTable from "../components/IQACResponsiveTable";
+import { feedbackReportsByYear } from "../data/feedbackReportsData";
 
-// Official Feedback Forms Data
+// Official Feedback Forms (routed to frontend /iqac/search-by-prn?type=1..5)
 const feedbackForms = [
   {
-    id: "student",
+    type: 1,
     title: "Student Feedback Form",
-    icon: GraduationCap,
-    href: "https://www.sandipuniversity.edu.in/iqac/search_by_prn.php?type=1",
+    subtitle: "Search by Student PRN & OTP Verification",
+    icon: HiOutlineAcademicCap,
   },
   {
-    id: "alumni",
+    type: 2,
     title: "Alumni Feedback Form",
-    icon: HeartHandshake,
-    href: "https://www.sandipuniversity.edu.in/iqac/search_by_prn.php?type=2",
+    subtitle: "Search by Alumni PRN & OTP Verification",
+    icon: HiOutlineHeart,
   },
   {
-    id: "employer",
+    type: 5,
     title: "Employer Feedback Form",
-    icon: Briefcase,
-    href: "https://www.sandipuniversity.edu.in/iqac/feedback-system/employee-feedback-form.php",
+    subtitle: "Employer Registration & Mobile OTP Verification",
+    icon: HiOutlineBriefcase,
   },
   {
-    id: "teacher",
+    type: 3,
     title: "Teacher Feedback Form",
-    icon: Users,
-    href: "https://www.sandipuniversity.edu.in/iqac/search_by_prn.php?type=3",
+    subtitle: "Search by Employee ID & OTP Verification",
+    icon: HiOutlineUserGroup,
   },
   {
-    id: "facilities",
+    type: 4,
     title: "Institutional Facilities Form",
-    icon: Building2,
-    href: "https://www.sandipuniversity.edu.in/iqac/feedback-system/Institutional-Facilities-form.php?form_no=INST_FAC_2025",
+    subtitle: "Search by Employee ID & OTP Verification",
+    icon: HiOutlineBuildingOffice2,
   },
 ];
 
-// Official Academic Year Action Taken Reports Data (Active Published Reports)
 const academicYears = [
-  { year: "2023 - 2024", href: "https://www.sandipuniversity.edu.in/iqac/feedback-system-23-24.php" },
-  { year: "2022 - 2023", href: "https://www.sandipuniversity.edu.in/iqac/feedback-system-22-23.php" },
-  { year: "2021 - 2022", href: "https://www.sandipuniversity.edu.in/iqac/feedback-system-21-22.php" },
-  { year: "2020 - 2021", href: "https://www.sandipuniversity.edu.in/iqac/feedback-system-20-21.php" },
-  { year: "2019 - 2020", href: "https://www.sandipuniversity.edu.in/iqac/feedback-system-19-20.php" },
+  { key: "2023-24", label: "Academic Year 2023 - 2024" },
+  { key: "2022-23", label: "Academic Year 2022 - 2023" },
+  { key: "2021-22", label: "Academic Year 2021 - 2022" },
+  { key: "2020-21", label: "Academic Year 2020 - 2021" },
+  { key: "2019-20", label: "Academic Year 2019 - 2020" },
+];
+
+const reportColumns = [
+  { key: "srNo", label: "Sr. No." },
+  { key: "department", label: "Department / School" },
+  { key: "reports", label: "Reports" },
 ];
 
 export default function IQACFeedbackSystemPage() {
-  return (
-    <IQACSubPageLayout
-      seo={seoData.iqacFeedback}
-      badge="STAKEHOLDER EVALUATION PORTAL"
-      title="Feedback System"
-      subtitle="Collecting, analyzing, and taking action on feedback from students, alumni, employers, teachers, and facilities."
-      hideSubNav={true}
-    >
-      <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left Sidebar Column */}
-        <div className="lg:col-span-4 w-full order-2 lg:order-1">
-          <IQACSidebarNav />
+  const [selectedYear, setSelectedYear] = useState("2023-24");
+
+  const currentYearRows = (feedbackReportsByYear[selectedYear] || []).map(
+    (item) => ({
+      srNo: (
+        <span className="font-semibold text-red-600 whitespace-nowrap">
+          {item.srNo}
+        </span>
+      ),
+      department: (
+        <span className="font-semibold text-gray-900 dark:text-white">
+          {item.department}
+        </span>
+      ),
+      reports: (
+        <div className="flex flex-wrap gap-2">
+          {item.links.map((lnk, idx) => (
+            <a
+              key={`${lnk.label}-${idx}`}
+              href={lnk.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-red-50 dark:bg-red-900/25 border border-red-100 dark:border-red-900/60 px-3.5 py-1.5 text-xs font-semibold text-red-700 dark:text-red-300 hover:bg-red-600 hover:text-white dark:hover:bg-red-600 dark:hover:text-white transition-colors"
+            >
+              <HiOutlineDocumentArrowDown className="w-3.5 h-3.5 shrink-0" />
+              <span>{lnk.label}</span>
+              <HiOutlineArrowTopRightOnSquare className="w-3 h-3 shrink-0 opacity-75" />
+            </a>
+          ))}
         </div>
+      ),
+    })
+  );
 
-        {/* Right Main Content Column */}
-        <div className="lg:col-span-8 space-y-6 order-1 lg:order-2">
-          {/* Compact Main White/Ivory Container Panel */}
-          <div className="bg-[#FFFDFC] dark:bg-[#1E1B18] rounded-2xl border border-[#EBD8C7] dark:border-stone-800 shadow-2xs p-5 sm:p-7 space-y-6">
-            
-            {/* 1. Compact Page Title Badge */}
-            <div className="text-center pt-1 pb-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBE8E7] dark:bg-red-950/40 border border-[#E8CFA3]/70 text-[11px] font-bold text-[#B32035] dark:text-red-300 uppercase tracking-wider mb-2">
-                <Sparkles size={12} className="text-[#C99A52]" />
-                <span>IQAC Feedback Portal</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#292321] dark:text-[#F5F2EB] tracking-tight">
-                Official Feedback Forms
-              </h2>
-            </div>
+  return (
+    <div className="space-y-14">
+      {/* Official Feedback Forms */}
+      <div>
+        <span className="text-red-600 font-semibold uppercase tracking-[3px] text-sm">
+          IQAC Feedback Portal
+        </span>
+        <h3 className="mt-3 font-bold text-2xl text-gray-900 dark:text-white mb-6">
+          Feedback System
+        </h3>
 
-            {/* 2. Five Feedback Form Cards Row */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3.5 items-stretch">
-              {feedbackForms.map((form) => (
-                <FeedbackCard
-                  key={form.id}
-                  title={form.title}
-                  icon={form.icon}
-                  href={form.href}
-                />
-              ))}
-            </div>
-
-            {/* 3. Feedback Action Taken Heading */}
-            <div className="pt-6 border-t border-[#EBD8C7]/80 dark:border-stone-800/80 text-center space-y-2">
-              <h3 className="text-sm sm:text-base font-extrabold text-[#292321] dark:text-[#F5F2EB] tracking-tight max-w-3xl mx-auto leading-snug">
-                Feedback collected, analysed, action taken & communicated to relevant body
-              </h3>
-              <div className="flex items-center justify-center gap-1.5 pt-1">
-                <div className="w-6 h-0.5 bg-[#E8CFA3]" />
-                <div className="w-10 h-0.5 bg-[#B32035] rounded-full" />
-                <div className="w-6 h-0.5 bg-[#E8CFA3]" />
-              </div>
-            </div>
-
-            {/* 4. Academic Year Action Report Pill Buttons */}
-            <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3 pb-2">
-              {academicYears.map((ay) => (
-                <AcademicYearPill
-                  key={ay.year}
-                  yearLabel={ay.year}
-                  href={ay.href}
-                />
-              ))}
-            </div>
-
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {feedbackForms.map((form) => {
+            const Icon = form.icon;
+            return (
+              <Link
+                key={form.type}
+                to={`/iqac/search-by-prn?type=${form.type}`}
+                className="group flex items-start gap-4 bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 hover:border-red-300 dark:hover:border-red-800 hover:shadow-md rounded-2xl p-6 transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-red-600 flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5 text-white" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-bold text-gray-900 dark:text-white leading-6 mb-1">
+                    {form.title}
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                    {form.subtitle}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-xs text-red-600 font-semibold">
+                    Open Form
+                    <HiOutlineArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
-    </IQACSubPageLayout>
+
+      {/* Action Taken Reports */}
+      <div className="space-y-6">
+        <div>
+          <span className="text-red-600 font-semibold uppercase tracking-[3px] text-sm">
+            Action Taken Reports
+          </span>
+          <h3 className="mt-3 font-bold text-2xl text-gray-900 dark:text-white">
+            Feedback collected, analysed, action taken &amp; communicated to
+            relevant body
+          </h3>
+        </div>
+
+        {/* Academic Year Selector */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {academicYears.map((ay) => {
+            const active = selectedYear === ay.key;
+            return (
+              <button
+                key={ay.key}
+                type="button"
+                onClick={() => setSelectedYear(ay.key)}
+                className={`flex flex-col items-center text-center gap-2 rounded-2xl p-5 border transition-all ${
+                  active
+                    ? "bg-red-600 border-red-600 text-white shadow-md"
+                    : "bg-gray-50 dark:bg-slate-900 border-gray-200 dark:border-slate-700 text-gray-800 dark:text-gray-100 hover:border-red-300 dark:hover:border-red-800"
+                }`}
+              >
+                <HiOutlineDocumentArrowDown
+                  className={`w-6 h-6 ${active ? "text-white" : "text-red-600"}`}
+                />
+                <span className="text-sm font-semibold">{ay.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Selected Year Department-Wise Table */}
+        <div className="space-y-4 pt-2">
+          <h4 className="font-bold text-lg text-gray-900 dark:text-white">
+            Feedback collected, analysed, action taken &amp; communicated to
+            relevant body — {selectedYear}
+          </h4>
+          <IQACResponsiveTable columns={reportColumns} rows={currentYearRows} />
+        </div>
+      </div>
+    </div>
   );
 }

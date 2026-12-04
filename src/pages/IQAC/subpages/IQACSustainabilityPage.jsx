@@ -1,36 +1,23 @@
-import { useState, useRef, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
 import {
-  ChevronUp,
-  ChevronDown,
-  ChevronRight,
-  Leaf,
-  FileText,
-  ArrowRight,
-  HeartHandshake,
-  Zap,
-  Recycle,
-  Droplets,
-  TreePine,
-  ShieldCheck,
-  BookOpen,
-  Award,
-  Scale,
-  Users,
-  Calendar,
-  GraduationCap,
-  Home,
-  Camera,
-  Trash2,
-  TestTube,
-  Building2,
-} from "lucide-react";
-import Header from "../../../components/Header/Header";
-import Footer from "../../../components/Footer";
-import SEO from "../../../components/SEO/SEO";
-import seoData from "../../../components/SEO/seoData";
+  HiOutlineCheckCircle,
+  HiOutlineArrowTopRightOnSquare,
+  HiOutlineDocumentArrowDown,
+  HiOutlineTrophy,
+  HiOutlineAcademicCap,
+  HiOutlineShieldCheck,
+  HiOutlineHome,
+  HiOutlineHeart,
+  HiOutlineTrash,
+  HiOutlineBeaker,
+  HiOutlineBuildingOffice2,
+  HiOutlineArrowPath,
+  HiOutlineGlobeAsiaAustralia,
+  HiOutlineSparkles,
+} from "react-icons/hi2";
+import IQACResponsiveTable from "../components/IQACResponsiveTable";
 
-// Import exact original gallery images downloaded from official Sandip University site
+// Gender Sensitivity gallery images
 import imgSurveillance from "../../../assets/images/gender-sensitivity/gender-equity-1.jpg";
 import imgCctv from "../../../assets/images/gender-sensitivity/gender-equity-2.jpg";
 import imgFemaleGuard from "../../../assets/images/gender-sensitivity/gender-equity-3.jpg";
@@ -40,14 +27,17 @@ import imgGateGuards from "../../../assets/images/gender-sensitivity/gender-equi
 import imgEntranceGuards from "../../../assets/images/gender-sensitivity/gender-equity-7.jpg";
 import imgDayCare from "../../../assets/images/gender-sensitivity/gender-equity-8.jpg";
 
-// Waste Management original images
+// Energy Conservation image
+import imgElectricityConservation from "../../../assets/images/sustainability/energy/conservation-of-electricity.jpg";
+
+// Waste Management images
 import imgWasteWaterTank from "../../../assets/images/waste-management/waste-water-management-tank.jpg";
 import imgWaterSoftnerTank from "../../../assets/images/waste-management/water-softner-tank.jpg";
 import imgWaterTreatmentPlant from "../../../assets/images/waste-management/water-treatment-plant.jpg";
 import imgColorDustbins from "../../../assets/images/waste-management/color-assigned-dustbins.jpg";
 import imgSegregationWaste from "../../../assets/images/waste-management/segregation-of-waste.jpg";
 
-// Water Conservation original images
+// Water Conservation images
 import imgWaterCons1 from "../../../assets/images/water-conservation/water-conservation1.jpg";
 import imgWaterCons2 from "../../../assets/images/water-conservation/water-conservation2.jpg";
 import imgBorewell from "../../../assets/images/water-conservation/borewell.jpg";
@@ -55,7 +45,7 @@ import imgWaterCons4 from "../../../assets/images/water-conservation/water-conse
 import imgWaterCons5 from "../../../assets/images/water-conservation/water-conservation5.jpg";
 import imgOpenWell from "../../../assets/images/water-conservation/Open-Well-for-Water-Harvesting.jpg";
 
-// Green Campus Initiatives original images
+// Green Campus Initiatives images
 import imgGreen01 from "../../../assets/images/green-campus/green01.png";
 import imgGreen02 from "../../../assets/images/green-campus/green02.png";
 import imgGreen03 from "../../../assets/images/green-campus/green03.png";
@@ -68,170 +58,255 @@ import imgGreen09 from "../../../assets/images/green-campus/green09.png";
 import imgGreen010 from "../../../assets/images/green-campus/green010.png";
 import imgGreen011 from "../../../assets/images/green-campus/green011.png";
 
-// 11 Categories under Sustainability & Institutional Values
+// Barrier Free Environment images
+import imgBarrier1 from "../../../assets/images/sustainability/barrier-free/barrier-free-1.jpg";
+import imgBarrier2 from "../../../assets/images/sustainability/barrier-free/barrier-free-2.jpg";
+import imgBarrier3 from "../../../assets/images/sustainability/barrier-free/barrier-free-3.jpg";
+import imgBarrier4 from "../../../assets/images/sustainability/barrier-free/barrier-free-4.jpg";
+import imgBarrier5 from "../../../assets/images/sustainability/barrier-free/barrier-free-5.jpg";
+import imgBarrier6 from "../../../assets/images/sustainability/barrier-free/barrier-free-6.jpg";
+import imgBarrier7 from "../../../assets/images/sustainability/barrier-free/barrier-free-7.jpg";
+import imgBarrier8 from "../../../assets/images/sustainability/barrier-free/barrier-free-8.jpg";
+import imgBarrier9 from "../../../assets/images/sustainability/barrier-free/barrier-free-9.jpg";
+import imgBarrier10 from "../../../assets/images/sustainability/barrier-free/barrier-free-10.jpg";
+
+// Social Responsibility and Harmony images
+import imgSocialGanesh from "../../../assets/images/sustainability/social-responsibility/ganesh-chaturthi.jpg";
+import imgSocialDiwali from "../../../assets/images/sustainability/social-responsibility/diwali-art-exhibition.jpg";
+import imgSocialCleanliness from "../../../assets/images/sustainability/social-responsibility/cleanliness-drive.jpg";
+import imgSocialFootball from "../../../assets/images/sustainability/social-responsibility/football-match.jpg";
+import imgSocialGarba from "../../../assets/images/sustainability/social-responsibility/garba-dandiya.jpg";
+import imgSocialHumanRights from "../../../assets/images/sustainability/social-responsibility/human-rights-day.jpg";
+import imgSocialRoball from "../../../assets/images/sustainability/social-responsibility/drop-roball-championship.jpg";
+import imgSocialLegalAid from "../../../assets/images/sustainability/social-responsibility/legal-aid-camp.jpg";
+import imgSocialSankranti from "../../../assets/images/sustainability/social-responsibility/makar-sankranti.jpg";
+import imgSocialPoster from "../../../assets/images/sustainability/social-responsibility/poster-making-competition.jpg";
+import imgSocialUtsav from "../../../assets/images/sustainability/social-responsibility/sandip-utsav.jpg";
+import imgSocialSwecha from "../../../assets/images/sustainability/social-responsibility/swecha-abhiyan.jpg";
+
 const sustainabilitySections = [
-  {
-    id: "gender-sensitivity",
-    title: "Gender Sensitivity",
-    shortTitle: "Gender Sensitivity",
-    icon: HeartHandshake,
-  },
-  {
-    id: "energy-conservation",
-    title: "Energy Conservation Measures",
-    shortTitle: "Energy Conservation Measures",
-    icon: Zap,
-  },
-  {
-    id: "waste-management",
-    title: "Waste Management",
-    shortTitle: "Waste Management",
-    icon: Recycle,
-  },
-  {
-    id: "water-conservation",
-    title: "Water Conservation",
-    shortTitle: "Water Conservation",
-    icon: Droplets,
-  },
-  {
-    id: "green-campus",
-    title: "Green Campus Initiatives",
-    shortTitle: "Green Campus Initiatives",
-    icon: TreePine,
-  },
-  {
-    id: "barrier-free",
-    title: "Barrier Free Environment",
-    shortTitle: "Barrier Free Environment",
-    icon: ShieldCheck,
-  },
-  {
-    id: "social-responsibility",
-    title: "Social Responsibility and Harmony",
-    shortTitle: "Social Responsibility and Harmony",
-    icon: Leaf,
-  },
-  {
-    id: "code-of-conduct",
-    title: "Code of Conduct",
-    shortTitle: "Code of Conduct",
-    icon: BookOpen,
-  },
-  {
-    id: "best-practices",
-    title: "Best Practices",
-    shortTitle: "Best Practices",
-    icon: Award,
-  },
-  {
-    id: "institutional-distinctiveness",
-    title: "Institutional Distinctiveness",
-    shortTitle: "Institutional Distinctiveness",
-    icon: Scale,
-  },
+  { id: "overview", shortTitle: "Overview (SDGs)" },
+  { id: "gender-sensitivity", shortTitle: "Gender Sensitivity" },
+  { id: "energy-conservation", shortTitle: "Energy Conservation Measures" },
+  { id: "waste-management", shortTitle: "Waste Management" },
+  { id: "water-conservation", shortTitle: "Water Conservation" },
+  { id: "green-campus", shortTitle: "Green Campus Initiatives" },
+  { id: "barrier-free", shortTitle: "Barrier Free Environment" },
+  { id: "social-responsibility", shortTitle: "Social Responsibility & Harmony" },
+  { id: "code-of-conduct", shortTitle: "Code of Conduct" },
+  { id: "best-practices", shortTitle: "Best Practices" },
+  { id: "institutional-distinctiveness", shortTitle: "Institutional Distinctiveness" },
   {
     id: "equality-diversity",
-    title: "Equality, Diversity, Social Harmony and Inclusion Committee",
-    shortTitle: "Equality, Diversity, Social Harmony & Inclusion",
-    icon: Users,
+    shortTitle: "Equality, Diversity & Inclusion Committee",
   },
 ];
 
-// Content for Gender Sensitivity (Official Source of Truth)
+const sdgOverviewParagraphs = [
+  "Sandip University actively nurtures a scientific mindset, curiosity, and entrepreneurial drive among its students, equipping them to develop solutions for sustainable development. University researchers, educators, and students collaborate with citizens, the private sector, and public entities, co-creating knowledge to produce impactful solutions. This blend of core missions places the university in a pivotal role in the shared pursuit of the Sustainable Development Goals (SDGs).",
+  "Sandip University has integrated the SDGs into its institutional strategies, including governance, teaching, and research. As a result, sustainable campus management has become a priority and is viewed as a key aspect of the university’s societal responsibility.",
+];
+
 const genderSensitivityData = {
-  curriculum: {
-    title: "Gender Equity & Sensitization in Curriculum",
-    icon: GraduationCap,
-    text: "The University runs an Open Elective Programme which is a basket of subject open to all the students from various school. The University offers a subject OLA712 Women and Law in the open elective subjects with an objective to understand the issues related to gender and crime, to understand the applicable theories, any particulars of prosecution and sentencing of female offenders and female victims. This subject also emphasis on the gender and crime as an objective of the subject.",
-  },
-  safety: {
-    title: "Safety & Security",
-    icon: ShieldCheck,
-    text: "The University Campus is well equipped with campus security for students, staff (teaching and non-teaching) including both male and female. There is both male and female security service ensuring protection, safety and security for students of all schools. The University provides professional security officers to all the entries of the Campus. No outsider is allowed inside of the campus without student, teaching or non-teaching identity card. A visitor gate pass is provided to visitors which are to be submitted at the time of leaving the campus. The bikes and car boots are checked at the gate at the time of entering and exiting the campus. There 24/7 CCTV surveillance all throughout the campus i.e. at the gate, entrance, corridors, reception etc. The safety and security is given utmost importance by the University.",
-  },
-  commonRooms: {
-    title: "Common Rooms & Sanitary Dispenser Facilities",
-    icon: Home,
-    text: "University provides common rooms, male and female washrooms and common rooms to students. The college common rooms for ladies and Men are located on each floor and used by the students in their leisure time in a private space. The University has also ensured that the ladies’ washroom is equipped with sanitary Napkin dispensers.",
-  },
-  dayCare: {
-    title: "Day Care Centre",
-    icon: HeartHandshake,
-    text: "The university offers a convenient on-campus daycare center for children aged 6 months to 6 years, specifically designed for the children of its employees. Staffed by certified early childhood educators, the center provides a safe and nurturing environment with a curriculum focused on fostering cognitive, social, and emotional development. With flexible hours to accommodate the diverse schedules of university staff and faculty, the daycare also emphasizes strict health and safety protocols. Subsidized by the university, it is an affordable and valuable resource that supports employees in balancing their professional and personal lives, contributing to a more productive and satisfied workforce.",
-  },
+  cards: [
+    {
+      title: "Gender Equity & Sensitization in Curriculum",
+      icon: HiOutlineAcademicCap,
+      text: "The University runs an Open Elective Programme which is a basket of subject open to all the students from various school. The University offers a subject OLA712 Women and Law in the open elective subjects with an objective to understand the issues related to gender and crime, to understand the applicable theories, any particulars of prosecution and sentencing of female offenders and female victims. This subject also emphasis on the gender and crime as an objective of the subject.",
+    },
+    {
+      title: "Safety & Security",
+      icon: HiOutlineShieldCheck,
+      text: "The University Campus is well equipped with campus security for students, staff (teaching and non-teaching) including both male and female. There is both male and female security service ensuring protection, safety and security for students of all schools. The University provides professional security officers to all the entries of the Campus. No outsider is allowed inside of the campus without student, teaching or non-teaching identity card. A visitor gate pass is provided to visitors which are to be submitted at the time of leaving the campus. The bikes and car boots are checked at the gate at the time of entering and exiting the campus. There 24/7 CCTV surveillance all throughout the campus i.e. at the gate, entrance, corridors, reception etc. The safety and security is given utmost importance by the University.",
+    },
+    {
+      title: "Common Rooms & Sanitary Dispenser Facilities",
+      icon: HiOutlineHome,
+      text: "University provides common rooms, male and female washrooms and common rooms to students. The college common rooms for ladies and Men are located on each floor and used by the students in their leisure time in a private space. The University has also ensured that the ladies’ washroom is equipped with sanitary Napkin dispensers.",
+    },
+    {
+      title: "Day Care Centre",
+      icon: HiOutlineHeart,
+      text: "The university offers a convenient on-campus daycare center for children aged 6 months to 6 years, specifically designed for the children of its employees. Staffed by certified early childhood educators, the center provides a safe and nurturing environment with a curriculum focused on fostering cognitive, social, and emotional development. With flexible hours to accommodate the diverse schedules of university staff and faculty, the daycare also emphasizes strict health and safety protocols. Subsidized by the university, it is an affordable and valuable resource that supports employees in balancing their professional and personal lives, contributing to a more productive and satisfied workforce.",
+    },
+  ],
   gallery: [
-    {
-      title: "24/7 Surveillance",
-      desc: "CCTV Control & Security Command Room",
-      img: imgSurveillance,
-    },
-    {
-      title: "CCTV In The Campus",
-      desc: "High-Definition Cameras in Academic Corridor",
-      img: imgCctv,
-    },
-    {
-      title: "Female Security Guard for Girls Hostel",
-      desc: "Round-the-clock Social Security Checkpoint",
-      img: imgFemaleGuard,
-    },
-    {
-      title: "Girls Common Room",
-      desc: "Private Rest & Lounge Space for Female Students",
-      img: imgCommonRoom,
-    },
-    {
-      title: "Sanitary Napkin Vending Machine",
-      desc: "Automated Hygiene Dispensers & Eco-Incorporators",
-      img: imgVendingMachine,
-    },
-    {
-      title: "Security Guards at Every Gate",
-      desc: "Strictly Monitored Main Entry Gate",
-      img: imgGateGuards,
-    },
-    {
-      title: "Security Guards at Every Entrance",
-      desc: "Building Access Control & Identity Check",
-      img: imgEntranceGuards,
-    },
-    {
-      title: "Day Care Center",
-      desc: "Subsidized On-Campus Early Childcare Facility",
-      img: imgDayCare,
-    },
+    { title: "24/7 Surveillance", img: imgSurveillance },
+    { title: "CCTV In The Campus", img: imgCctv },
+    { title: "Female Security Guard for Girls Hostel", img: imgFemaleGuard },
+    { title: "Girls Common Room", img: imgCommonRoom },
+    { title: "Sanitary Napkin Vending Machine", img: imgVendingMachine },
+    { title: "Security Guards at Every Gate", img: imgGateGuards },
+    { title: "Security Guards at Every Entrance", img: imgEntranceGuards },
+    { title: "Day Care Center", img: imgDayCare },
   ],
   activities: [
     {
-      year: "2023–24",
+      srNo: "1.",
+      year: "2023-24",
       title: "International Women’s Day 2024 dated 09-03-2024",
-      link: "https://www.sandipuniversity.edu.in/pdf/committees/woman-grievance-redressal/OFFICE%20ORDER.pdf",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/01-international-womens-day-2024.pdf",
     },
     {
-      year: "2022–23",
-      title: "International Women’s Day 2023 & Gender Sensitization Workshop dated 08-03-2023",
-      link: "https://www.sandipuniversity.edu.in/pdf/committees/woman-grievance-redressal/OFFICE%20ORDER.pdf",
+      srNo: "2.",
+      year: "2023-24",
+      title: "International Human Rights Day 2023 dated 09-12-2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/02-international-human-rights-day-2023.pdf",
     },
     {
-      year: "2021–22",
-      title: "Awareness Programme on Women Rights, Safety & POSH Act dated 25-11-2021",
-      link: "https://www.sandipuniversity.edu.in/pdf/committees/woman-grievance-redressal/OFFICE%20ORDER.pdf",
+      srNo: "3.",
+      year: "2023-24",
+      title:
+        "School of Design Collaboration with Radio Vishwas – International Week of Violence Against Women 4, 5, 6 December 2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/03-violence-against-women-2023.pdf",
     },
     {
-      year: "2020–21",
-      title: "Gender Equality & Legal Rights Virtual Awareness Session dated 08-03-2021",
-      link: "https://www.sandipuniversity.edu.in/pdf/committees/woman-grievance-redressal/OFFICE%20ORDER.pdf",
+      srNo: "4.",
+      year: "2023-24",
+      title: "Session on Gender Equality 20-10-2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/04-gender-equality-2023.pdf",
     },
     {
-      year: "2019–20",
-      title: "Women Empowerment Seminar & Campus Self-Defense Training",
-      link: "https://www.sandipuniversity.edu.in/pdf/committees/woman-grievance-redressal/OFFICE%20ORDER.pdf",
+      srNo: "5.",
+      year: "2023-24",
+      title: "Free Medical Checkup Camp dated 14-09-2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/05-free-medical-checkup-camp-2023.pdf",
+    },
+    {
+      srNo: "6.",
+      year: "2023-24",
+      title: "World Health Day Event dated 07-04-2024",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/06-world-health-day-2024.pdf",
+    },
+    {
+      srNo: "7.",
+      year: "2022-23",
+      title: "Teacher’s Day Celebration 05-09-2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/07-teachers-day-2023.pdf",
+    },
+    {
+      srNo: "8.",
+      year: "2022-23",
+      title: "Blood Donation Camp dated 17-10-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/08-blood-donation-camp-2022.pdf",
+    },
+    {
+      srNo: "9.",
+      year: "2022-23",
+      title: "Women’s Health Care dated 05-12-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/09-womens-health-care-2022.pdf",
+    },
+    {
+      srNo: "10.",
+      year: "2022-23",
+      title: "Expert Lecture “Woman Health & Hygiene” dated 13-01-2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/10-womens-health-and-hygiene-2023.pdf",
+    },
+    {
+      srNo: "11.",
+      year: "2022-23",
+      title: "Expert Lecture on ‘Emotional Intelligence’ 31-01-2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/11-emotional-intelligence-2023.pdf",
+    },
+    {
+      srNo: "12.",
+      year: "2022-23",
+      title: "Self Defence Session on International Women Day dated 08-03-2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/12-self-defence-session-2023.pdf",
+    },
+    {
+      srNo: "13.",
+      year: "2022-23",
+      title:
+        "2nd Poster Making Competition on social injustices, mental health, crypto currency, electronic waste, freedom from hunger, artificial intelligence dated 13-03-2023",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/13-poster-making-competition-2023.pdf",
+    },
+    {
+      srNo: "14.",
+      year: "2021-22",
+      title:
+        "Guest Lecture on the topic “Women’s Rights are Human Rights.” on National Human Rights Day dated 10-12-2021",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/14-human-rights-day-2021.pdf",
+    },
+    {
+      srNo: "15.",
+      year: "2021-22",
+      title: "Celebration of International Women’s Day dated 08-03-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/15-womens-day-2022.pdf",
+    },
+    {
+      srNo: "16.",
+      year: "2021-22",
+      title: "World Cancer Day dated 04-02-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/16-world-cancer-day-2022.pdf",
+    },
+    {
+      srNo: "17.",
+      year: "2021-22",
+      title:
+        "Two Days Management Development Program on “Gender Sensitization and Sexual Harassment at Work Place” from 23-03-2022 & 24-03-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/17-gender-sensitization-mdp-2022.pdf",
+    },
+    {
+      srNo: "18.",
+      year: "2021-22",
+      title: "Expert Talk on Motivation is Right Inside You dated 25-03-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/18-motivation-right-inside-you-2022.pdf",
+    },
+    {
+      srNo: "19.",
+      year: "2021-22",
+      title: "Social Immersion Initiative dated 28-03-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/19-social-immersion-initiative-2022.pdf",
+    },
+    {
+      srNo: "20.",
+      year: "2021-22",
+      title:
+        "Health Check-up Camp on the occasion of World Health Day 2022 dated 07-04-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/20-world-health-day-camp-2022.pdf",
+    },
+    {
+      srNo: "21.",
+      year: "2021-22",
+      title:
+        "Poster Making Competition on the theme child labour, anti-ragging, cyber-crimes, domestic violence, environmental awareness dated 16-04-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/21-poster-making-competition-2022.pdf",
+    },
+    {
+      srNo: "22.",
+      year: "2021-22",
+      title: "Blood Donation Camp dated 14-07-2022",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/22-blood-donation-camp-july-2022.pdf",
+    },
+    {
+      srNo: "23.",
+      year: "2020-21",
+      title: "International Women’s Day Celebration dated 08-03-2021",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/23-international-womens-day-2021.pdf",
+    },
+    {
+      srNo: "24.",
+      year: "2020-21",
+      title: "Gender Sensitivity issues and women empowerment dated 15-09-2020",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/24-gender-sensitivity-women-empowerment-2020.pdf",
+    },
+    {
+      srNo: "25.",
+      year: "2019-20",
+      title:
+        "International Women’s Day Self-Defence Techniques for Girl Students and Female Faculties dated 08-03-2020",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/25-self-defense-training-2020.pdf",
+    },
+    {
+      srNo: "26.",
+      year: "2019-20",
+      title: "Understanding Gender Sensitization 05-12-2019",
+      link: "/pdf/iqac/sustainability/gender-sensitivity/26-understanding-gender-sensitization-2019.pdf",
     },
   ],
 };
 
-// Content for Energy Conservation Measures (Official Source of Truth)
 const energyConservationData = {
   title: "Energy Conservation Measures",
   paragraphs: [
@@ -242,85 +317,87 @@ const energyConservationData = {
   documents: [
     {
       title: "Solar Energy Document",
-      link: "https://www.sandipuniversity.edu.in/show_file.php?doc_name=iqac/pdf/criteia-7/Solar-Energy.pdf",
+      link: "/pdf/iqac/sustainability/energy/solar-energy.pdf",
     },
     {
       title: "Audit Reports and Certification",
-      link: "https://www.sandipuniversity.edu.in/iqac/institutional-values-social-responsibilities/images/Policy-report-and-certificatee.pdf",
+      link: "/pdf/iqac/sustainability/energy/policy-report-and-certificate.pdf",
     },
     {
       title: "Power Efficient Equipment Document",
-      link: "https://www.sandipuniversity.edu.in/show_file.php?doc_name=iqac/pdf/criteia-7/Power-Efficient-Equipment-revised1.pdf",
+      link: "/pdf/iqac/sustainability/energy/power-efficient-equipment.pdf",
     },
     {
       title: "Sensory Based Energy Conservation",
-      link: "https://www.sandipuniversity.edu.in/pdf/Geo%20tagged%20Photos%204.%20Sensor-based%20energy%20conservation%20updated.pdf",
+      link: "/pdf/iqac/sustainability/energy/sensor-based-energy-conservation.pdf",
     },
     {
       title: "Energy Audit 2024-2025",
-      link: "https://www.sandipuniversity.edu.in/pdf/Energy-audit-2024-2025.pdf",
+      link: "/pdf/iqac/sustainability/energy/energy-audit-2024-25.pdf",
     },
     {
       title: "Green Audit 2024-2025",
-      link: "https://www.sandipuniversity.edu.in/pdf/Green-audit-%2024-2025.pdf",
+      link: "/pdf/iqac/sustainability/energy/green-audit-2024-25.pdf",
     },
   ],
 };
 
-// Content for Waste Management (Official Source of Truth)
 const wasteManagementData = {
-  title: "Waste Management",
-  solidWaste: {
-    title: "Solid Waste Management",
-    icon: Trash2,
-    paragraphs: [
-      "The Sandip University has a world class infrastructure with a vast 300+ acres of area. On-campus facilities include transport, hygienic canteens, travel, saloon, gymnasium, swimming-pool, ambulance facilities etc.",
-      "The solid waste generated from the sources is categorized in degradable & non-degradable waste and collected in dustbins. Green colour dustbins are used for degradable waste and blue colour dustbins are used for non-degradable waste. These colour dustbins have been provided to the each floor of Sandip University for the smooth collection and disposal of wet & dry waste properly.",
-      "Approximate 500 kg of wet waste is generated from canteens of Sandip University and further it is sent to Municipal Corporation through the party appointed to handle it.",
-      "As per MSW rules 2016 of government guidelines, dry & wet waste should be collected separately.",
-    ],
-  },
-  liquidWaste: {
-    title: "Liquid Waste Management",
-    icon: Droplets,
-    paragraphs: [
-      "Sandip University is having its own sewage treatment plant of capacity 3 M Lit I Day with an area of 800 Sq M. The wastewater generated from the Sources of Sandip University campus is treated in the STP and it is reused for gardening purpose",
-      "Total cost of plant is 55 lakhs and it was constructed in 2017-18.",
-    ],
-  },
-  biomedicalWaste: {
-    title: "Biomedical Waste Management",
-    icon: Building2,
-    paragraph:
-      "In Sandip University campus there is no medical and hospital facility at present. Henceforth no biomedical waste is generated in campus. In future if medical and hospital facility will be provided then we have formed the biomedical policy for the campus and MOU with agency.",
-  },
-  eWaste: {
-    title: "E-waste Management",
-    icon: Recycle,
-    paragraphs: [
-      "Electronic waste, or e-waste, includes discarded electronic devices like computers, smartphones, and televisions, and its rapid increase poses significant environmental, health, and economic challenges. Effective e-waste management, involving coordinated efforts from governments, manufacturers, consumers, and recyclers, can mitigate environmental and health impacts while conserving resources and fostering economic growth.",
-      "Techeco Waste Management LLP has assumed ownership of the e-waste material from Sandip University. The e-waste has been processed according to the E-Waste (Management) Rules, 2022, at Techeco’s facility in Nashik, Maharashtra by processing obsolete equipment. Techeco Waste Management is contributing to environmental cleanliness and sustainability. This initiative reflects the university’s dedication to responsible e-waste management and environmental stewardship.",
-      "They have certified Sandip University’s commitment to responsible e-waste recycling, supporting environmental conservation through proper disposal and recycling practices.",
-    ],
-  },
-  wasteRecycling: {
-    title: "Waste Recycling System",
-    icon: Recycle,
-    paragraph:
-      "In built sewage treatment plant of own Sandip University having capacity of 3 M Lit I Day. Whatever wastewater generated from hostel and campus is collected and treated in STP plant and wastewater is recycled & reused for gardening purpose of Sandip University campus.",
-  },
-  hazardousChemicals: {
-    title: "Hazardous Chemicals and Radioactive Waste Management",
-    icon: TestTube,
-    paragraphs: [
-      "Hazardous chemicals were used during radioactive waste management practical of School of Pharmaceutical Science, School of Science, & Environmental Engineering laboratory. These chemicals were properly labeled and kept in the safe place in laboratory for handling it under the supervision of trained technicians.",
-      "Aprons, hand gloves, fire extinguishers are provided in specific lab, to avoid any mishappenings in laboratory.",
-      "Pharmaceutical Chemistry laboratory of school of pharmacy, where hazardous chemicals used for practical purpose, there provisions are made with the facility of fuming hood for the process of hazardous waste.",
-    ],
-  },
+  sections: [
+    {
+      title: "Solid Waste Management",
+      icon: HiOutlineTrash,
+      paragraphs: [
+        "The Sandip University has a world class infrastructure with a vast 250+ acres of area. On-campus facilities include transport, hygienic canteens, travel, saloon, gymnasium, swimming-pool, ambulance facilities etc.",
+        "The solid waste generated from the sources is categorized in degradable & non-degradable waste and collected in dustbins. Green colour dustbins are used for degradable waste and blue colour dustbins are used for non-degradable waste. These colour dustbins have been provided to the each floor of Sandip University for the smooth collection and disposal of wet & dry waste properly.",
+        "Approximate 500 kg of wet waste is generated from canteens of Sandip University and further it is sent to Municipal Corporation through the party appointed to handle it.",
+        "As per MSW rules 2016 of government guidelines, dry & wet waste should be collected separately.",
+      ],
+    },
+    {
+      title: "Liquid Waste Management",
+      icon: HiOutlineBeaker,
+      paragraphs: [
+        "Sandip University is having its own sewage treatment plant of capacity 3 M Lit / Day with an area of 800 Sq M. The wastewater generated from the Sources of Sandip University campus is treated in the STP and it is reused for gardening purpose.",
+        "Total cost of plant is 55 lakhs and it was constructed in 2017-18.",
+      ],
+    },
+    {
+      title: "Biomedical Waste Management",
+      icon: HiOutlineBuildingOffice2,
+      paragraphs: [
+        "In Sandip University campus there is no medical and hospital facility at present. Henceforth no biomedical waste is generated in campus. In future if medical and hospital facility will be provided then we have formed the biomedical policy for the campus and MOU with agency.",
+      ],
+    },
+    {
+      title: "E-waste Management",
+      icon: HiOutlineArrowPath,
+      paragraphs: [
+        "Electronic waste, or e-waste, includes discarded electronic devices like computers, smartphones, and televisions, and its rapid increase poses significant environmental, health, and economic challenges. Effective e-waste management, involving coordinated efforts from governments, manufacturers, consumers, and recyclers, can mitigate environmental and health impacts while conserving resources and fostering economic growth.",
+        "Techeco Waste Management LLP has assumed ownership of the e-waste material from Sandip University. The e-waste has been processed according to the E-Waste (Management) Rules, 2022, at Techeco’s facility in Nashik, Maharashtra by processing obsolete equipment. Techeco Waste Management is contributing to environmental cleanliness and sustainability. This initiative reflects the university’s dedication to responsible e-waste management and environmental stewardship.",
+        "They have certified Sandip University’s commitment to responsible e-waste recycling, supporting environmental conservation through proper disposal and recycling practices.",
+      ],
+    },
+    {
+      title: "Waste Recycling System",
+      icon: HiOutlineArrowPath,
+      paragraphs: [
+        "In built sewage treatment plant of own Sandip University having capacity of 3 M Lit / Day. Whatever wastewater generated from hostel and campus is collected and treated in STP plant and wastewater is recycled & reused for gardening purpose of Sandip University campus.",
+      ],
+    },
+    {
+      title: "Hazardous Chemicals and Radioactive Waste Management",
+      icon: HiOutlineBeaker,
+      paragraphs: [
+        "Hazardous chemicals were used during radioactive waste management practical of School of Pharmaceutical Science, School of Science, & Environmental Engineering laboratory. These chemicals were properly labeled and kept in the safe place in laboratory for handling it under the supervision of trained technicians.",
+        "Aprons, hand gloves, fire extinguishers are provided in specific lab, to avoid any mishappenings in laboratory.",
+        "Pharmaceutical Chemistry laboratory of school of pharmacy, where hazardous chemicals used for practical purpose, there provisions are made with the facility of fuming hood for the process of hazardous waste.",
+      ],
+    },
+  ],
   documentLink: {
     title: "Biomedical Policy & MOU Document",
-    link: "https://www.sandipuniversity.edu.in/iqac/institutional-values-social-responsibilities/pdf/MOU.pdf",
+    link: "/pdf/iqac/sustainability/waste/biomedical-mou.pdf",
   },
   gallery: [
     { title: "Waste Water Management Tank", img: imgWasteWaterTank },
@@ -331,7 +408,6 @@ const wasteManagementData = {
   ],
 };
 
-// Water Conservation Facilities Official Content & Gallery
 const waterConservationData = {
   sectionTitle: "Water Conservation Facilities",
   introParagraph:
@@ -344,30 +420,30 @@ const waterConservationData = {
     "Water waste is decreased by recycling and reusing water. On campus, plants are irrigated using recycled water.",
     "The purpose of extension efforts is to inform and educate the local population about the value of water and how to conserve it.",
   ],
+  geoTaggedPdf: "/pdf/iqac/sustainability/water/geo-tagged-photos.pdf",
   galleryHeading: "Neelam Sagar Dam",
   gallery: [
     { title: "Neelam Sagar Dam", img: imgWaterCons1 },
     { title: "Neelam Sagar Dam Well", img: imgWaterCons2 },
     { title: "Bore Well", img: imgBorewell },
     { title: "Water Canal", img: imgWaterCons4 },
-    { title: "Water Well for Rainwater Hasrvesting", img: imgWaterCons5 },
+    { title: "Water Well for Rainwater Harvesting", img: imgWaterCons5 },
     { title: "Open Well for Water Harvesting", img: imgOpenWell },
   ],
 };
 
-// Green Campus Initiatives Official Content & Grouped Gallery
 const greenCampusData = {
   sectionTitle: "Green Campus Initiatives",
   paragraphs: [
     "Sandip University is committed to developing its green campus, where education is combined with environmentally friendly practices to promote sustainable development. A Green Campus is where environmental-friendly practices and education combine to promote sustainable and eco-friendly practices in the campus.",
     "Green Campus Program enables conserving natural resources like water and biodiversity, optimizing energy efficiency, managing waste, and educating about climate change and sustainability while addressing the students' well-being compared to conventional educational institutes.",
-    "Sandip University manages water resources and waste management, conserves natural resources, provides eco-friendly, and recommends minimal paper use. University will implement the following practices for establishing and maintaining a green campus and adopt the awareness and green initiatives beyond the campus. This will result in a safe environment that is a better place to live, learn and play. The green campus is achieved by following the practices",
+    "Sandip University manages water resources and waste management, conserves natural resources, provides eco-friendly, and recommends minimal paper use. University will implement the following practices for establishing and maintaining a green campus and adopt the awareness and green initiatives beyond the campus. This will result in a safe environment that is a better place to live, learn and play. The green campus is achieved by following the practices:",
   ],
   practices: [
     "Restricted entry of automobiles, promoting the use of bicycles, and provision of pedestrian-friendly pathways",
     "Ban on use of disposable plastics, as per State Government Policy",
     "Creating awareness with stakeholders to maintain the greenery in the campus for a sustainable ambiance",
-    "Encouraging all the stakeholders to support ad participate in ensuring the green cover in the campus",
+    "Encouraging all the stakeholders to support and participate in ensuring the green cover in the campus",
     "Enhancement of green cover by landscaping with trees and plants",
   ],
   waterManagement: {
@@ -399,8 +475,9 @@ const greenCampusData = {
     ],
   },
   finalParagraph:
-    "The faculty, staff, and students are encouraged to contribute collectively to develop an eco–friendly, sustainable campus and disseminate the concept of eco–friendly culture to the nearby community and wherever possible. Therefore, the University will make all the necessary efforts to involve the students, faculty, and staff in achieving the objectives of \"Green Campus Initiatives\" by designating the volunteers of the Clean Development Mechanism Club, Environment Club, Ecology Club, NSS & NCC.",
-  awardPdfLink: "https://www.sandipuniversity.edu.in/iqac/institutional-values-social-responsibilities/images/Award-and-certificatesG.pdf",
+    'The faculty, staff, and students are encouraged to contribute collectively to develop an eco–friendly, sustainable campus and disseminate the concept of eco–friendly culture to the nearby community and wherever possible. Therefore, the University will make all the necessary efforts to involve the students, faculty, and staff in achieving the objectives of "Green Campus Initiatives" by designating the volunteers of the Clean Development Mechanism Club, Environment Club, Ecology Club, NSS & NCC.',
+  awardPdfLink:
+    "/pdf/iqac/sustainability/green-campus/award-and-certificates.pdf",
   galleryGroups: [
     {
       groupTitle: "GREENERY AROUND THE CAMPUS",
@@ -429,1047 +506,902 @@ const greenCampusData = {
     },
     {
       groupTitle: "TREE PLANTATION DRIVE 2019",
-      items: [
-        { title: "Tree Plantation Drive 2019", img: imgGreen011 },
-      ],
+      items: [{ title: "Tree Plantation Drive 2019", img: imgGreen011 }],
     },
   ],
 };
 
-// Generic content fallback for other sections
-const otherSectionsContent = {
-  "water-conservation": {
-    title: "Water Conservation",
-    paragraphs: [
-      "Integrated rainwater harvesting systems are installed across the 300+ acre campus to capture surface runoff and recharge groundwater aquifers through dedicated recharge wells and catchment ponds.",
-      "The university operates modern Sewage Treatment Plants (STP) with Zero Liquid Discharge (ZLD) technology. 100% of treated wastewater is recycled for irrigating campus green belts, sports grounds, and landscaping.",
-    ],
-    pdf: "Water Conservation & STP Reuse Policy.pdf",
-  },
-  "green-campus": {
-    title: "Green Campus Initiatives",
-    paragraphs: [
-      "Sandip University maintains an eco-friendly green campus in the picturesque foothills of Trimbakeshwar, Nashik. Entry of motorized vehicles into central academic areas is restricted to minimize air and noise pollution.",
-      "Pedestrian-friendly pathways, battery-operated buggies for internal transport, shared bicycles, and regular tree plantation drives contribute to a clean, serene, and biodiverse academic environment.",
-    ],
-    pdf: "Green Campus & Biodiversity Policy.pdf",
-  },
-  "barrier-free": {
-    title: "Barrier Free Environment",
-    paragraphs: [
-      "The campus infrastructure is designed to provide barrier-free access to Divyangjan (Persons with Disabilities) in compliance with government regulations.",
-      "Facilities include ramps with handrails at all building entrances, elevators equipped with Braille control buttons and voice announcements, disabled-friendly washrooms, and screen-reading assistive software in the central library.",
-    ],
-    pdf: "Divyangjan Access Policy & Guidelines.pdf",
-  },
-  "social-responsibility": {
-    title: "Social Responsibility and Harmony",
-    paragraphs: [
-      "Sandip University fosters national integration, social harmony, and civic responsibility among students through active National Service Scheme (NSS) units and community outreach programs.",
-      "Regular activities include blood donation drives, health check-up camps in adopted rural villages under Unnat Bharat Abhiyan, environmental awareness rallies, and the celebration of national commemorative days.",
-    ],
-    pdf: "Institutional Social Responsibility Report.pdf",
-  },
-  "code-of-conduct": {
-    title: "Code of Conduct",
-    paragraphs: [
-      "The university maintains clear, well-defined codes of conduct for students, teaching faculty, and administrative staff to ensure high standards of academic integrity and professional ethics.",
-      "Handbooks and policy documents outline rights, responsibilities, classroom discipline, research integrity standards, anti-ragging mandates, and grievance redressal mechanisms.",
-    ],
-    pdf: "Student & Faculty Code of Ethics.pdf",
-  },
-  "best-practices": {
-    title: "Best Practices",
-    paragraphs: [
-      "The Institutional Quality Assurance Cell (IQAC) has established two major institutional best practices: (1) Holistic Eco-Governance & Solar Energy Integration, and (2) Industry 4.0 Skill Enhancement through hands-on corporate partnerships.",
-      "These initiatives ensure sustainable campus operations alongside industry-aligned experiential learning for all students.",
-    ],
-    pdf: "NAAC Institutional Best Practices Summary.pdf",
-  },
-  "institutional-distinctiveness": {
-    title: "Institutional Distinctiveness",
-    paragraphs: [
-      "Sandip University distinguishes itself by combining world-class technical and professional education with a deep commitment to environmental sustainability and rural upliftment.",
-      "Located in North Maharashtra, the institution serves as a hub for quality higher education, innovation, and community development while maintaining green, carbon-conscious campus operations.",
-    ],
-    pdf: "Institutional Distinctiveness Statement.pdf",
-  },
-  "equality-diversity": {
-    title: "Equality, Diversity, Social Harmony and Inclusion Committee",
-    paragraphs: [
-      "The Equality, Diversity and Social Inclusion Committee works to safeguard equal opportunity and non-discrimination for all students and staff regardless of caste, creed, gender, or socio-economic background.",
-      "The committee operates an Equal Opportunity Cell, monitors anti-discrimination policies, and provides guidance and academic support to students from marginalized communities.",
-    ],
-    pdf: "Equality & Inclusion Committee Charter.pdf",
-  },
+const barrierFreeData = {
+  points: [
+    "Built environment with ramps/lifts for easy access to classrooms.",
+    "Divyangjan Friendly Washrooms.",
+    "Signage including tactile path, lights, display boards and signposts.",
+    "Assistive technology and facilities for Divyangjan accessible website, screen-reading software, mechanized equipment.",
+    "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material, screen reading, font enlargement etc.",
+  ],
+  paragraph:
+    "Creating a barrier-free environment in an institution is crucial for ensuring equal access and opportunities for all individuals, including those with disabilities. At our institution, we are committed to fostering inclusivity and accessibility by implementing various components of a barrier-free environment.",
+  gallery: [
+    { title: "Ramps of O-Building", img: imgBarrier1 },
+    { title: "Ramp Near University Gate", img: imgBarrier2 },
+    { title: "Lift of S-Building", img: imgBarrier3 },
+    { title: "Barrier Friendly Toilet", img: imgBarrier4 },
+    { title: "Lift of S-Building", img: imgBarrier5 },
+    { title: "Ramp Near Zero Building", img: imgBarrier6 },
+    { title: "Ramp of S-Building", img: imgBarrier7 },
+    { title: "Ramps of SP Building", img: imgBarrier8 },
+    { title: "Ramps of SP-Building", img: imgBarrier9 },
+    { title: "Ramps of Y-Building", img: imgBarrier10 },
+  ],
 };
 
+const socialResponsibilityData = {
+  paragraphs: [
+    "Sandip University believes in Unity in Diversity. Our students are a combination of not only interstate but international as well. The University has aggressively worked to foster diversity in order to achieve this. Events are encouraged to involve students from different countries, religions, languages, and cultures. Students from all ethnic backgrounds join in on all the celebrations.",
+    "The institution's belief in the equality of all cultures and traditions is demonstrated by the fact that students from various castes, religions, and geographical locations are able to attend classes together without facing any form of prejudice.",
+    "The University also matches each student with a FAS (Faculty Advisor System) in order to support and encourage students from diverse language backgrounds. This makes it easier for students from diverse backgrounds and cultures to join in on numerous activities with their peers. Our campuses are furnished with amenities that make it easier for individuals with disabilities to work and learn.",
+    "The University and its teachers and staff jointly celebrate cultural and regional festivals like New Year’s Day, Teacher’s Day, Orientation and Farewell Program, Induction Program, Plantation, Women’s Day, Yoga Day, and festivals like Ganesha Festival, Navratri, Saraswati Puja, Makar Sankranti etc. Motivational lectures of eminent persons are arranged for all-round development of the students to make them responsible citizens following the national values of social and communal harmony and national integration.",
+  ],
+  activities: [
+    "The college organises events such as Alumni Meet, Teacher’s Day, Fresher’s Day, Traditional Day, and Farewell which bring among the students a sense of appreciation for values like harmony, unity, team-work, and gratitude.",
+    "Each year Ganpati Celebration, Navratri Celebration, Holi, Makar Sankranti and festivals are celebrated at university level.",
+    "Diwali Art & Craft Exhibition is set up by Specially abled Students.",
+  ],
+  gallery: [
+    { title: "Ganesh Chaturthi Celebration", img: imgSocialGanesh },
+    { title: "Diwali Art & Craft Exhibition", img: imgSocialDiwali },
+    { title: "Cleanliness Drive", img: imgSocialCleanliness },
+    { title: "Football Match of International Students", img: imgSocialFootball },
+    { title: "Garba / Dandiya Celebration", img: imgSocialGarba },
+    { title: "Human Rights Day Celebration", img: imgSocialHumanRights },
+    { title: "India Inter University Drop Roball Championship", img: imgSocialRoball },
+    { title: "Legal Aid Camp", img: imgSocialLegalAid },
+    { title: "Makar Sankranti", img: imgSocialSankranti },
+    { title: "Poster Making Competition", img: imgSocialPoster },
+    { title: "Sandip Utsav", img: imgSocialUtsav },
+    { title: "Swecha Abhiyan", img: imgSocialSwecha },
+  ],
+};
+
+const codeOfConductDocs = [
+  {
+    srNo: "1",
+    title: "Student Attributes",
+    pdfUrl: "/pdf/iqac/sustainability/code-of-conduct/code-of-conduct-students.pdf",
+  },
+  {
+    srNo: "2",
+    title: "Code of Ethics Policy",
+    pdfUrl: "/pdf/iqac/sustainability/code-of-conduct/human-ethics-manual.pdf",
+  },
+  {
+    srNo: "3",
+    title: "Handbook on Human Values and Professional Ethics",
+    pdfUrl:
+      "/pdf/iqac/sustainability/code-of-conduct/human-values-and-professional-ethics.pdf",
+  },
+  {
+    srNo: "4",
+    title: "Manuals on Human Values and Professional Ethics",
+    pdfUrl: "/pdf/iqac/sustainability/code-of-conduct/human-ethics-manual.pdf",
+  },
+];
+
+const equalityCommitteeMembers = [
+  {
+    srNo: "1",
+    name: "Prof. (Dr.) Pawan Bhaladhare",
+    designation: "Vice Chancellor",
+    position: "Chairperson",
+  },
+  {
+    srNo: "2",
+    name: "Prof. Pravin Bharti",
+    designation: "Registrar (I/C)",
+    position: "Member",
+  },
+  {
+    srNo: "3",
+    name: "Dr. Prakash G. Burade",
+    designation: "Associate Dean, School of Engineering & Technology",
+    position: "Member",
+  },
+  {
+    srNo: "4",
+    name: "Dr. Nissar Reshi",
+    designation: "Dean, School of Science",
+    position: "Member",
+  },
+  {
+    srNo: "5",
+    name: "Dr. Abhijeet Kulkarni",
+    designation: "Dean, School of Pharmaceutical Sciences",
+    position: "Member",
+  },
+  {
+    srNo: "6",
+    name: "Dr. Pawan R. Bhaladhare",
+    designation: "Associate Dean, School of Computer Sciences and Engineering",
+    position: "Member",
+  },
+  {
+    srNo: "7",
+    name: "Dr. Rupali Jitendra Khaire",
+    designation: "Dean, School of Commerce and Management Studies",
+    position: "Member",
+  },
+  {
+    srNo: "8",
+    name: "Dr. Sharvari V. Vaidya",
+    designation: "Dean (I/C), School of Law",
+    position: "Member",
+  },
+];
+
+const BulletList = ({ items, cols = 1 }) => (
+  <ul
+    className={
+      cols === 2
+        ? "grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3"
+        : "space-y-3"
+    }
+  >
+    {items.map((item) => (
+      <li
+        key={item}
+        className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300 leading-6"
+      >
+        <HiOutlineCheckCircle className="text-red-600 w-5 h-5 shrink-0 mt-0.5" />
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+);
+
+const GalleryGrid = ({
+  items,
+  colsClass = "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+}) => (
+  <div className={`grid ${colsClass} gap-5`}>
+    {items.map((item, idx) => (
+      <div
+        key={`${item.title}-${idx}`}
+        className="bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl overflow-hidden flex flex-col text-center"
+      >
+        <div className="w-full h-44 sm:h-48 overflow-hidden bg-gray-100 dark:bg-slate-800">
+          <img
+            src={item.img}
+            alt={item.title}
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="p-3.5">
+          <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">
+            {item.title}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const genderColumns = [
+  { key: "srNo", label: "Sr. No." },
+  { key: "year", label: "Year" },
+  {
+    key: "activity",
+    label:
+      "Activities and Events for the promotion of gender equity during the last five years",
+  },
+  { key: "link", label: "Link to Open" },
+];
+
+const genderRows = genderSensitivityData.activities.map((act) => ({
+  srNo: (
+    <span className="font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">
+      {act.srNo}
+    </span>
+  ),
+  year: (
+    <span className="font-semibold text-red-600 whitespace-nowrap">
+      {act.year}
+    </span>
+  ),
+  activity: (
+    <span className="font-medium text-gray-900 dark:text-white">
+      {act.title}
+    </span>
+  ),
+  link: (
+    <a
+      href={act.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:text-red-700 transition-colors whitespace-nowrap"
+    >
+      CLICK HERE
+      <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+    </a>
+  ),
+}));
+
 export default function IQACSustainabilityPage() {
-  const location = useLocation();
-
-  // Dynamically set initial active section based on URL route
-  const [selectedId, setSelectedId] = useState(() => {
-    if (location.pathname.includes("green")) {
-      return "green-campus";
-    }
-    if (location.pathname.includes("water")) {
-      return "water-conservation";
-    }
-    if (location.pathname.includes("waste-management")) {
-      return "waste-management";
-    }
-    if (location.pathname.includes("energy-conservation")) {
-      return "energy-conservation";
-    }
-    if (location.pathname.includes("gender-sensitivity")) {
-      return "gender-sensitivity";
-    }
-    return "green-campus";
-  });
-
-  const scrollContainerRef = useRef(null);
-
-  const selectedSectionInfo =
-    sustainabilitySections.find((s) => s.id === selectedId) || sustainabilitySections[0];
-
-  const handleScroll = (dir) => {
-    if (!scrollContainerRef.current) return;
-    const amount = 180;
-    scrollContainerRef.current.scrollBy({
-      top: dir === "up" ? -amount : amount,
-      behavior: "smooth",
-    });
-  };
-
-  const activeNavRef = useRef(null);
-  useEffect(() => {
-    if (activeNavRef.current && scrollContainerRef.current) {
-      activeNavRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-      });
-    }
-  }, [selectedId]);
+  const [selectedId, setSelectedId] = useState("overview");
 
   return (
-    <>
-      <SEO {...seoData.iqacSustainability} />
-      <Header />
+    <div>
+      {/* Secondary 12-category selector */}
+      <div
+        role="tablist"
+        aria-label="Sustainability Categories"
+        className="flex flex-wrap gap-2 mb-12"
+      >
+        {sustainabilitySections.map((sec) => {
+          const isActive = sec.id === selectedId;
+          return (
+            <button
+              key={sec.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setSelectedId(sec.id)}
+              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                isActive
+                  ? "bg-black dark:bg-white text-white dark:text-black shadow-md"
+                  : "bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700"
+              }`}
+            >
+              {sec.shortTitle}
+            </button>
+          );
+        })}
+      </div>
 
-      {/* Main Container - Minimal White + Soft Cream + Gold Accent Aesthetic */}
-      <main className="min-h-screen bg-[#FDFBF7] dark:bg-[#121110] font-sans text-[#1A1A1A] dark:text-stone-200 antialiased relative overflow-hidden py-6 sm:py-10">
-        
-        {/* Faint Line-Art Background Accent (Extremely Low Opacity) */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.025] dark:opacity-[0.015] overflow-hidden">
-          <svg className="w-full h-full text-[#C99A52]" fill="none" viewBox="0 0 800 800" stroke="currentColor" strokeWidth="1">
-            <path d="M100 200 C 200 100, 400 100, 500 200 C 600 300, 600 500, 500 600 C 400 700, 200 700, 100 600 Z" />
-            <path d="M300 400 Q 500 200 700 400 T 300 800" />
-            <path d="M50 500 Q 250 300 450 500" />
-            <circle cx="650" cy="150" r="80" />
-            <circle cx="150" cy="650" r="120" />
-          </svg>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
-          
-          {/* 1. Breadcrumb Navigation & Title */}
-          <div className="space-y-2">
-            <nav className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400 select-none flex-wrap">
-              <Link to="/" className="hover:text-[#E30613] transition-colors">
-                Home
-              </Link>
-              <ChevronRight size={13} className="text-[#C99A52]/60" />
-              <Link to="/iqac" className="hover:text-[#E30613] transition-colors">
-                IQAC
-              </Link>
-              <ChevronRight size={13} className="text-[#C99A52]/60" />
-              <Link to="/iqac/sustainability" className="hover:text-[#E30613] transition-colors">
-                Sustainability
-              </Link>
-              <ChevronRight size={13} className="text-[#C99A52]/60" />
-              <span className="text-[#E30613] dark:text-red-400 font-semibold">
-                {selectedSectionInfo.shortTitle}
-              </span>
-            </nav>
-
-            {/* Page Title */}
+      {/* Active Section */}
+      <div className="space-y-14">
+        {selectedId === "overview" && (
+          <div className="space-y-10">
             <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                {selectedSectionInfo.title}
-              </h1>
-              {/* Subtle Red Accent Underline */}
-              <div className="w-12 h-1 bg-[#E30613] rounded-full mt-2" />
+              <span className="text-red-600 font-semibold uppercase tracking-[3px] text-sm">
+                Institutional Values &amp; Social Responsibilities
+              </span>
+              <h3 className="mt-3 font-bold text-2xl text-gray-900 dark:text-white mb-4">
+                Sustainable Development Goals (SDGs)
+              </h3>
+              <div className="space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                {sdgOverviewParagraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {sustainabilitySections
+                .filter((s) => s.id !== "overview")
+                .map((sec) => (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    onClick={() => setSelectedId(sec.id)}
+                    className="text-left flex items-center gap-4 bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 hover:border-red-300 dark:hover:border-red-800 hover:shadow-md rounded-2xl p-5 transition-all"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shrink-0">
+                      <HiOutlineGlobeAsiaAustralia className="w-5 h-5 text-white" />
+                    </div>
+                    <span className="font-bold text-sm text-gray-900 dark:text-white leading-5">
+                      {sec.shortTitle}
+                    </span>
+                  </button>
+                ))}
             </div>
           </div>
+        )}
 
-          {/* 2. Main Layout: Left Sidebar + Right Content Block */}
-          <div className="flex flex-col md:flex-row items-start gap-6 lg:gap-8 pt-2">
-            
-            {/* --------------------------------------------------
-                LEFT SIDEBAR: SUSTAINABILITY NAVIGATION
-            -------------------------------------------------- */}
-            <aside className="w-full md:w-[260px] lg:w-[280px] flex-shrink-0">
-              
-              {/* Desktop / Tablet Vertical Navigation Panel */}
-              <div className="hidden md:flex flex-col bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0] dark:border-stone-800 shadow-2xs overflow-hidden">
-                
-                {/* Panel Header */}
-                <div className="p-4 border-b border-[#E5D5C0]/70 dark:border-stone-800 flex items-center justify-between bg-[#FAF6F0] dark:bg-stone-800/40">
-                  <div className="flex items-center gap-2">
-                    <Leaf size={16} className="text-[#C99A52]" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#1A1A1A] dark:text-stone-200 font-mono">
-                      Sustainability
-                    </span>
-                  </div>
-                  
-                  {/* Up / Down Navigation Controls */}
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => handleScroll("up")}
-                      aria-label="Scroll up"
-                      className="w-6 h-6 rounded-md border border-[#E5D5C0] dark:border-stone-700 bg-white dark:bg-stone-800 text-[#C99A52] hover:bg-[#FAF6F0] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <ChevronUp size={14} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleScroll("down")}
-                      aria-label="Scroll down"
-                      className="w-6 h-6 rounded-md border border-[#E5D5C0] dark:border-stone-700 bg-white dark:bg-stone-800 text-[#C99A52] hover:bg-[#FAF6F0] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <ChevronDown size={14} />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Category List */}
-                <div
-                  ref={scrollContainerRef}
-                  className="max-h-[540px] overflow-y-auto no-scrollbar scroll-smooth p-2 space-y-1"
-                  style={{ scrollbarWidth: "none" }}
-                >
-                  {sustainabilitySections.map((sec) => {
-                    const isActive = sec.id === selectedId;
-                    const IconComp = sec.icon;
-
-                    return (
-                      <button
-                        key={sec.id}
-                        ref={isActive ? activeNavRef : null}
-                        type="button"
-                        onClick={() => setSelectedId(sec.id)}
-                        className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium transition-all duration-200 flex items-center gap-2.5 cursor-pointer select-none ${
-                          isActive
-                            ? "bg-red-50/90 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold border border-[#E30613]/20 shadow-2xs"
-                            : "text-stone-700 dark:text-stone-300 hover:text-[#E30613] hover:bg-[#FAF6F0]/60 dark:hover:bg-stone-800/40"
-                        }`}
-                      >
-                        {/* Red Active Indicator Bar */}
-                        {isActive ? (
-                          <span className="w-1.5 h-4 bg-[#E30613] dark:bg-red-500 rounded-full flex-shrink-0" />
-                        ) : (
-                          <span className="w-1.5 h-4 bg-transparent flex-shrink-0" />
-                        )}
-
-                        <IconComp
-                          size={15}
-                          className={`flex-shrink-0 ${
-                            isActive ? "text-[#E30613] dark:text-red-400" : "text-[#C99A52]"
-                          }`}
-                        />
-                        <span className="truncate leading-tight">{sec.title}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
+        {selectedId === "green-campus" && (
+          <>
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-4">
+                {greenCampusData.sectionTitle}
+              </h3>
+              <div className="space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                {greenCampusData.paragraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
               </div>
-
-              {/* Mobile Swipeable Horizontal Strip */}
-              <div className="md:hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-1 scroll-smooth">
-                {sustainabilitySections.map((sec) => {
-                  const isActive = sec.id === selectedId;
-                  return (
-                    <button
-                      key={sec.id}
-                      type="button"
-                      onClick={() => setSelectedId(sec.id)}
-                      className={`flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-200 border ${
-                        isActive
-                          ? "bg-red-50 text-[#E30613] border-[#E30613]/30 font-semibold"
-                          : "bg-white text-stone-700 border-[#E5D5C0]"
-                      }`}
-                    >
-                      {sec.shortTitle}
-                    </button>
-                  );
-                })}
+              <div className="mt-6">
+                <BulletList items={greenCampusData.practices} />
               </div>
+            </div>
 
-            </aside>
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-2">
+                {greenCampusData.waterManagement.title}
+              </h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+                {greenCampusData.waterManagement.intro}
+              </p>
+              <BulletList items={greenCampusData.waterManagement.points} />
+            </div>
 
-            {/* --------------------------------------------------
-                RIGHT SIDE: MAIN CONTENT AREA
-            -------------------------------------------------- */}
-            <section className="flex-1 w-full min-h-[500px]">
-              
-              {selectedId === "green-campus" ? (
-                /* GREEN CAMPUS INITIATIVES OFFICIAL CONTENT & GROUPED GALLERY */
-                <div className="space-y-8 animate-fadeIn">
-                  
-                  {/* 1. MAIN INTRODUCTION & GREEN PRACTICES BLOCK */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-6 sm:p-8 lg:p-10 space-y-6">
-                    
-                    {/* SECTION HEADING */}
-                    <div>
-                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight leading-snug">
-                        {greenCampusData.sectionTitle}
-                      </h2>
-                      <div className="w-12 h-1 bg-[#E30613] rounded-full mt-2.5" />
-                    </div>
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-6">
+                {greenCampusData.climateChange.title}
+              </h3>
+              <BulletList
+                items={greenCampusData.climateChange.points}
+                cols={2}
+              />
+            </div>
 
-                    {/* INTRODUCTION PARAGRAPHS */}
-                    <div className="space-y-4 text-sm sm:text-base text-[#222222] dark:text-stone-300 leading-relaxed font-normal text-justify max-w-4xl">
-                      {greenCampusData.paragraphs.map((para, idx) => (
-                        <p key={idx}>{para}</p>
-                      ))}
-                    </div>
+            <div className="space-y-6">
+              <p className="text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                {greenCampusData.finalParagraph}
+              </p>
 
-                    {/* GREEN PRACTICES LIST */}
-                    <div className="pt-4 border-t border-[#E5D5C0]/60 dark:border-stone-800 space-y-3">
-                      {greenCampusData.practices.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-[#FAF9F6] dark:bg-stone-800/40 border border-[#E5D5C0]/60 dark:border-stone-800 hover:border-[#E30613]/30 transition-colors"
-                        >
-                          <span className="flex-shrink-0 w-2 h-2 rounded-full bg-[#E30613] mt-2 shadow-2xs" />
-                          <p className="text-xs sm:text-sm text-[#222222] dark:text-stone-300 leading-relaxed font-normal flex-1">
-                            {item}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-
-                  </div>
-
-                  {/* 2. WATER MANAGEMENT SECTION */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-6 sm:p-8 lg:p-10 space-y-6">
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight leading-snug">
-                        {greenCampusData.waterManagement.title}
-                      </h2>
-                      <div className="w-10 h-0.5 bg-[#E30613] rounded-full mt-2.5" />
-                    </div>
-
-                    <p className="text-xs sm:text-sm font-semibold text-stone-700 dark:text-stone-300 font-mono uppercase tracking-wider">
-                      {greenCampusData.waterManagement.intro}
-                    </p>
-
-                    <div className="space-y-3">
-                      {greenCampusData.waterManagement.points.map((pt, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#FAF9F6] dark:bg-stone-800/40 border border-[#E5D5C0]/60 dark:border-stone-800"
-                        >
-                          <span className="flex-shrink-0 w-2 h-2 rounded-full bg-[#C99A52] mt-2" />
-                          <p className="text-xs sm:text-sm text-[#222222] dark:text-stone-300 leading-relaxed font-normal">
-                            {pt}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 3. CLIMATE CHANGE SECTION */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-6 sm:p-8 lg:p-10 space-y-6">
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight leading-snug">
-                        {greenCampusData.climateChange.title}
-                      </h2>
-                      <div className="w-10 h-0.5 bg-[#E30613] rounded-full mt-2.5" />
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                      {greenCampusData.climateChange.points.map((pt, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF9F6] dark:bg-stone-800/40 border border-[#E5D5C0]/60 dark:border-stone-800"
-                        >
-                          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#E30613] mt-2" />
-                          <p className="text-xs sm:text-sm text-[#222222] dark:text-stone-300 leading-relaxed font-normal">
-                            {pt}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 4. FINAL GREEN CAMPUS PARAGRAPH BLOCK */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-6 sm:p-8 lg:p-10">
-                    <p className="text-sm sm:text-base text-[#222222] dark:text-stone-300 leading-relaxed font-normal text-justify max-w-4xl">
-                      {greenCampusData.finalParagraph}
-                    </p>
-                  </div>
-
-                  {/* 5. AWARD AND CERTIFICATES LINK BUTTON */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 border border-[#E30613]/20 flex items-center justify-center text-[#E30613] flex-shrink-0">
-                        <Award size={20} />
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-bold text-[#1A1A1A] dark:text-stone-100">
-                          Award and Certificates
-                        </h3>
-                        <p className="text-xs text-stone-500 dark:text-stone-400">
-                          Official Green Campus Certificates & Recognitions
-                        </p>
-                      </div>
-                    </div>
-
-                    <a
-                      href={greenCampusData.awardPdfLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E30613] text-[#E30613] hover:bg-[#E30613] hover:text-white font-bold text-xs transition-all duration-200 cursor-pointer shadow-2xs group"
-                    >
-                      <span>View Award & Certificates</span>
-                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                    </a>
-                  </div>
-
-                  {/* 6. PHOTO GALLERY (GROUPED BY EVENT / YEAR - 3 COLUMNS ON DESKTOP) */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-6 sm:p-8 lg:p-10 space-y-10">
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight leading-snug">
-                        Photo Gallery
-                      </h2>
-                      <div className="w-10 h-0.5 bg-[#E30613] rounded-full mt-2.5" />
-                    </div>
-
-                    {greenCampusData.galleryGroups.map((group, groupIdx) => (
-                      <div key={groupIdx} className="space-y-4">
-                        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#C99A52] font-mono border-b border-[#E5D5C0]/60 pb-2">
-                          {group.groupTitle}
-                        </h3>
-
-                        {/* 3-Column Grid on Desktop */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                          {group.items.map((item, idx) => (
-                            <div
-                              key={idx}
-                              className="group rounded-xl border border-[#E5D5C0] dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col"
-                            >
-                              <div className="overflow-hidden aspect-[4/3] bg-stone-100 dark:bg-stone-800 relative">
-                                <img
-                                  src={item.img}
-                                  alt={item.title}
-                                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                                />
-                              </div>
-
-                              <div className="py-3 px-4 bg-[#FAF6EE] dark:bg-stone-800/80 border-t border-[#E5D5C0]/60 dark:border-stone-800 text-center">
-                                <h4 className="text-xs sm:text-sm font-medium text-[#222222] dark:text-stone-200">
-                                  {item.title}
-                                </h4>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                </div>
-              ) : selectedId === "water-conservation" ? (
-                /* WATER CONSERVATION FACILITIES OFFICIAL CONTENT & GALLERY */
-                <div className="space-y-8 animate-fadeIn">
-                  
-                  {/* MAIN CONTENT AREA */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-6 sm:p-8 lg:p-10 space-y-6">
-                    
-                    {/* SECTION HEADING */}
-                    <div>
-                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight leading-snug">
-                        {waterConservationData.sectionTitle}
-                      </h2>
-                      <div className="w-12 h-1 bg-[#E30613] rounded-full mt-2.5" />
-                    </div>
-
-                    {/* OPENING PARAGRAPH */}
-                    <p className="text-sm sm:text-base text-[#222222] dark:text-stone-300 leading-relaxed font-normal max-w-4xl text-justify">
-                      {waterConservationData.introParagraph}
-                    </p>
-
-                    {/* SUBHEADING & INITIATIVES LIST */}
-                    <div className="pt-6 border-t border-[#E5D5C0]/60 dark:border-stone-800 space-y-4">
-                      <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#E30613] dark:text-red-400 font-mono">
-                        {waterConservationData.initiativesHeading}
-                      </h3>
-
-                      <div className="space-y-3 pt-1">
-                        {waterConservationData.initiatives.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-start gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-[#FAF9F6] dark:bg-stone-800/40 border border-[#E5D5C0]/60 dark:border-stone-800 hover:border-[#E30613]/30 transition-colors"
-                          >
-                            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white dark:bg-stone-800 border border-[#E30613]/40 text-[#E30613] dark:text-red-400 font-bold text-xs flex items-center justify-center mt-0.5 shadow-2xs">
-                              {idx + 1}
-                            </span>
-                            <p className="text-xs sm:text-sm text-[#222222] dark:text-stone-300 leading-relaxed font-normal flex-1">
-                              {item}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                  </div>
-
-                  {/* GALLERY SECTION */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-6 sm:p-8 lg:p-10 space-y-6">
-                    
-                    {/* GALLERY HEADING */}
-                    <div>
-                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight leading-snug">
-                        {waterConservationData.galleryHeading}
-                      </h2>
-                      <div className="w-12 h-1 bg-[#E30613] rounded-full mt-2.5" />
-                    </div>
-
-                    {/* 2-COLUMN MODERN UNIVERSITY GALLERY GRID */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10 pt-2">
-                      {waterConservationData.gallery.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="group rounded-xl border border-[#E5D5C0] dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col"
-                        >
-                          {/* Aspect 4:3 Image */}
-                          <div className="overflow-hidden aspect-[4/3] bg-stone-100 dark:bg-stone-800 relative">
-                            <img
-                              src={item.img}
-                              alt={item.title}
-                              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                            />
-                          </div>
-
-                          {/* Small light cream/gold caption strip */}
-                          <div className="py-3 px-4 bg-[#FAF6EE] dark:bg-stone-800/80 border-t border-[#E5D5C0]/60 dark:border-stone-800 text-center">
-                            <h4 className="text-xs sm:text-sm font-medium text-[#222222] dark:text-stone-200">
-                              {item.title}
-                            </h4>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                  </div>
-
-                </div>
-              ) : selectedId === "waste-management" ? (
-                /* WASTE MANAGEMENT FULL OFFICIAL CONTENT & GALLERY */
-                <div className="space-y-6 animate-fadeIn">
-                  
-                  {/* SECTION 1: Solid Waste Management */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 lg:p-8 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Trash2 size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {wasteManagementData.solidWaste.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {wasteManagementData.solidWaste.paragraphs.map((pText, pIdx) => (
-                        <p key={pIdx}>{pText}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* SECTION 2: Liquid Waste Management */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 lg:p-8 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Droplets size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {wasteManagementData.liquidWaste.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {wasteManagementData.liquidWaste.paragraphs.map((pText, pIdx) => (
-                        <p key={pIdx}>{pText}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* SECTION 3: Biomedical Waste Management */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 lg:p-8 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Building2 size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {wasteManagementData.biomedicalWaste.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {wasteManagementData.biomedicalWaste.paragraph}
-                    </p>
-                  </div>
-
-                  {/* SECTION 4: E-waste Management */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 lg:p-8 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Recycle size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {wasteManagementData.eWaste.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {wasteManagementData.eWaste.paragraphs.map((pText, pIdx) => (
-                        <p key={pIdx}>{pText}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* SECTION 5: Waste Recycling System */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 lg:p-8 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Recycle size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {wasteManagementData.wasteRecycling.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {wasteManagementData.wasteRecycling.paragraph}
-                    </p>
-                  </div>
-
-                  {/* SECTION 6: Hazardous Chemicals & Radioactive Waste Management */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 lg:p-8 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <TestTube size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {wasteManagementData.hazardousChemicals.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {wasteManagementData.hazardousChemicals.paragraphs.map((pText, pIdx) => (
-                        <p key={pIdx}>{pText}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* SECTION 7: ORIGINAL DOCUMENT LINK BUTTON */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/40 border border-[#E30613]/20 flex items-center justify-center text-[#E30613] flex-shrink-0">
-                        <FileText size={18} />
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-bold text-[#1A1A1A] dark:text-stone-100">
-                          {wasteManagementData.documentLink.title}
-                        </h3>
-                        <p className="text-xs text-stone-500 dark:text-stone-400">
-                          Official Memorandum of Understanding & Policy Document
-                        </p>
-                      </div>
-                    </div>
-
-                    <a
-                      href={wasteManagementData.documentLink.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E30613] text-[#E30613] hover:bg-[#E30613] hover:text-white font-bold text-xs transition-all duration-200 cursor-pointer shadow-2xs group"
-                    >
-                      <span>View Document</span>
-                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                    </a>
-                  </div>
-
-                  {/* SECTION 8: WASTE MANAGEMENT PHOTO GALLERY (Modern 2-Column Grid on Desktop) */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-5 sm:p-6 lg:p-8 space-y-5">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Camera size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          Waste Management Photo Gallery
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    {/* 2-Column Image Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                      {wasteManagementData.gallery.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="group rounded-2xl border border-[#E5D5C0]/90 dark:border-stone-800 bg-white dark:bg-stone-800/60 overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col"
-                        >
-                          <div className="overflow-hidden aspect-[4/3] bg-stone-100 dark:bg-stone-800 relative">
-                            <img
-                              src={item.img}
-                              alt={item.title}
-                              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                            />
-                          </div>
-                          <div className="p-3.5 sm:p-4 border-t border-[#E5D5C0]/50 dark:border-stone-800 bg-[#FAF9F6] dark:bg-stone-900">
-                            <h4 className="text-xs sm:text-sm font-bold text-[#1A1A1A] dark:text-stone-100 leading-snug">
-                              {item.title}
-                            </h4>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                </div>
-              ) : selectedId === "energy-conservation" ? (
-                /* ENERGY CONSERVATION MEASURES OFFICIAL CONTENT & DOCUMENT LIST */
-                <div className="space-y-6 animate-fadeIn">
-                  
-                  {/* MAIN CONTENT BLOCK: ORIGINAL PARAGRAPHS */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 lg:p-8 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Zap size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {energyConservationData.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {energyConservationData.paragraphs.map((pText, pIdx) => (
-                        <p key={pIdx}>{pText}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* CONSERVATION OF ELECTRICITY: CLEAN DOCUMENT LIST */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-5 sm:p-6 lg:p-8 space-y-5">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <FileText size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {energyConservationData.documentsSectionTitle}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    {/* Document Row List */}
-                    <div className="overflow-hidden rounded-xl border border-[#E5D5C0] dark:border-stone-800 bg-white dark:bg-stone-900 divide-y divide-[#E5D5C0]/60 dark:divide-stone-800">
-                      {energyConservationData.documents.map((doc, idx) => (
-                        <a
-                          key={idx}
-                          href={doc.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-center justify-between p-3.5 sm:p-4 hover:bg-[#FAF6F0]/60 dark:hover:bg-stone-800/40 transition-all duration-200 cursor-pointer"
-                        >
-                          <div className="flex items-center gap-3 min-w-0 pr-4">
-                            <div className="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/40 border border-[#E30613]/20 flex items-center justify-center flex-shrink-0 text-[#E30613]">
-                              <FileText size={15} />
-                            </div>
-                            <span className="text-xs sm:text-sm font-semibold text-[#1A1A1A] dark:text-stone-200 truncate group-hover:text-[#E30613] transition-colors">
-                              {doc.title}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#E30613] dark:text-red-400 flex-shrink-0">
-                            <span className="hidden sm:inline">View Document</span>
-                            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" />
-                          </div>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-
-                </div>
-              ) : selectedId === "gender-sensitivity" ? (
-                /* GENDER SENSITIVITY FULL OFFICIAL CONTENT */
-                <div className="space-y-6 animate-fadeIn">
-                  
-                  {/* SECTION 1: Gender Equity in Curriculum */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <GraduationCap size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {genderSensitivityData.curriculum.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {genderSensitivityData.curriculum.text}
-                    </p>
-                  </div>
-
-                  {/* SECTION 2: Safety & Security */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <ShieldCheck size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {genderSensitivityData.safety.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {genderSensitivityData.safety.text}
-                    </p>
-                  </div>
-
-                  {/* SECTION 3: Common Rooms & Sanitary Dispenser Facilities */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Home size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {genderSensitivityData.commonRooms.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {genderSensitivityData.commonRooms.text}
-                    </p>
-                  </div>
-
-                  {/* SECTION 4: Day Care Centre */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs hover:shadow-xs transition-shadow duration-300 p-5 sm:p-6 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <HeartHandshake size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          {genderSensitivityData.dayCare.title}
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify pt-1">
-                      {genderSensitivityData.dayCare.text}
-                    </p>
-                  </div>
-
-                  {/* SECTION 5: FACILITY & SECURITY PHOTO GALLERY */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-5 sm:p-6 space-y-5">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Camera size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          Facility & Security Photo Gallery
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    {/* Uniform 4-Column Image Gallery Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                      {genderSensitivityData.gallery.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="group rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 bg-white dark:bg-stone-800/60 overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col"
-                        >
-                          <div className="overflow-hidden aspect-[4/3] bg-stone-100 dark:bg-stone-800 relative">
-                            <img
-                              src={item.img}
-                              alt={item.title}
-                              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                            />
-                          </div>
-                          <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-center space-y-1 border-t border-[#E5D5C0]/40 dark:border-stone-800 bg-white dark:bg-stone-900">
-                            <h4 className="text-xs font-bold text-[#1A1A1A] dark:text-stone-100 leading-snug">
-                              {item.title}
-                            </h4>
-                            <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-normal">
-                              {item.desc}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* SECTION 6: ACTIVITIES & EVENTS TABLE */}
-                  <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0]/80 dark:border-stone-800 shadow-2xs p-5 sm:p-6 space-y-5">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#FAF6F0] dark:bg-stone-800 text-[#E30613] border border-[#E5D5C0]/60 dark:border-stone-700 flex-shrink-0">
-                        <Calendar size={18} />
-                      </div>
-                      <div>
-                        <h2 className="text-base sm:text-lg lg:text-xl font-bold text-[#1A1A1A] dark:text-stone-100 tracking-tight">
-                          Activities and Events for the promotion of gender equity during the last five years
-                        </h2>
-                        <div className="w-8 h-[2px] bg-[#E30613] rounded-full mt-1" />
-                      </div>
-                    </div>
-
-                    {/* Desktop / Tablet Event Table */}
-                    <div className="hidden sm:block overflow-hidden rounded-xl border border-[#E5D5C0] dark:border-stone-800">
-                      <table className="w-full text-left border-collapse">
-                        <thead>
-                          <tr className="bg-[#FAF6F0] dark:bg-stone-800/70 border-b border-[#E5D5C0] dark:border-stone-800 text-xs font-bold text-[#1A1A1A] dark:text-stone-200 uppercase tracking-wider">
-                            <th className="py-3 px-4 w-28 text-center font-mono border-r border-[#E5D5C0]/60 dark:border-stone-800">YEAR</th>
-                            <th className="py-3 px-4 border-r border-[#E5D5C0]/60 dark:border-stone-800">EVENT / ACTIVITY</th>
-                            <th className="py-3 px-4 w-32 text-center">VIEW</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#E5D5C0]/60 dark:divide-stone-800 text-xs text-[#1A1A1A] dark:text-stone-300">
-                          {genderSensitivityData.activities.map((act, idx) => (
-                            <tr
-                              key={idx}
-                              className={idx % 2 === 0 ? "bg-white dark:bg-stone-900" : "bg-[#FAF6F0]/40 dark:bg-stone-800/20"}
-                            >
-                              <td className="py-3.5 px-4 text-center font-mono font-bold text-[#E30613] border-r border-[#E5D5C0]/60 dark:border-stone-800">
-                                {act.year}
-                              </td>
-                              <td className="py-3.5 px-4 font-medium leading-relaxed border-r border-[#E5D5C0]/60 dark:border-stone-800">
-                                {act.title}
-                              </td>
-                              <td className="py-3.5 px-4 text-center">
-                                <a
-                                  href={act.link}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-red-50 dark:bg-red-950/30 text-[#E30613] dark:text-red-400 font-bold text-[11px] hover:underline"
-                                >
-                                  <span>CLICK HERE</span>
-                                  <ArrowRight size={12} />
-                                </a>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-
-                    {/* Mobile Event List */}
-                    <div className="sm:hidden space-y-3">
-                      {genderSensitivityData.activities.map((act, idx) => (
-                        <div
-                          key={idx}
-                          className="p-3.5 rounded-xl border border-[#E5D5C0] bg-white space-y-2"
-                        >
-                          <div className="flex items-center justify-between border-b border-[#E5D5C0]/60 pb-1.5">
-                            <span className="text-xs font-mono font-bold text-[#E30613]">{act.year}</span>
-                            <a
-                              href={act.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-xs font-bold text-[#E30613] hover:underline inline-flex items-center gap-1"
-                            >
-                              <span>CLICK HERE</span>
-                              <ArrowRight size={11} />
-                            </a>
-                          </div>
-                          <p className="text-xs font-medium text-stone-800">{act.title}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                  </div>
-
-                </div>
-              ) : (
-                /* OTHER SECTIONS CONTENT CARD */
-                <div className="bg-white dark:bg-stone-900 rounded-2xl border border-[#E5D5C0] dark:border-stone-800 shadow-2xs p-6 sm:p-8 transition-all duration-300 animate-fadeIn space-y-6">
-                  
-                  {/* Title & Accent Underline */}
+              <div className="flex flex-wrap items-center justify-between gap-4 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900 rounded-2xl p-6">
+                <div className="flex items-center gap-3">
+                  <HiOutlineTrophy className="text-red-600 w-6 h-6 shrink-0" />
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A1A1A] dark:text-stone-100 tracking-tight leading-snug">
-                      {otherSectionsContent[selectedId]?.title || selectedSectionInfo.title}
-                    </h2>
-                    <div className="w-10 h-0.5 bg-[#E30613] rounded-full mt-2" />
+                    <p className="text-sm font-bold text-gray-900 dark:text-white">
+                      Award and Certificates
+                    </p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300">
+                      Official Green Campus Certificates &amp; Recognitions
+                    </p>
                   </div>
-
-                  {/* Paragraphs */}
-                  <div className="space-y-4 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-normal text-justify">
-                    {otherSectionsContent[selectedId]?.paragraphs.map((p, idx) => (
-                      <p key={idx}>{p}</p>
-                    ))}
-                  </div>
-
-                  {/* PDF Document Footer */}
-                  {otherSectionsContent[selectedId]?.pdf && (
-                    <div className="pt-6 border-t border-[#E5D5C0]/60 dark:border-stone-800 flex items-center justify-between">
-                      <div className="flex items-center gap-2.5 text-xs text-stone-600 dark:text-stone-400">
-                        <FileText size={16} className="text-[#C99A52]" />
-                        <span className="font-mono">{otherSectionsContent[selectedId].pdf}</span>
-                      </div>
-                      <a
-                        href="#pdf"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E30613] dark:text-red-400 hover:underline"
-                      >
-                        <span>View PDF</span>
-                        <ArrowRight size={13} />
-                      </a>
-                    </div>
-                  )}
-
                 </div>
-              )}
+                <a
+                  href={greenCampusData.awardPdfLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors"
+                >
+                  Award and Certificates
+                  <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
 
-            </section>
+            <div className="space-y-10">
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white">
+                Photo Gallery
+              </h3>
+              {greenCampusData.galleryGroups.map((group) => (
+                <div key={group.groupTitle}>
+                  <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-5">
+                    {group.groupTitle}
+                  </h4>
+                  <GalleryGrid items={group.items} />
+                </div>
+              ))}
+            </div>
+          </>
+        )}
 
+        {selectedId === "water-conservation" && (
+          <>
+            <div className="space-y-6">
+              <div>
+                <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-4">
+                  {waterConservationData.sectionTitle}
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify mb-6">
+                  {waterConservationData.introParagraph}
+                </p>
+                <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-4">
+                  {waterConservationData.initiativesHeading}
+                </h4>
+                <BulletList items={waterConservationData.initiatives} />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900 rounded-2xl p-6">
+                <div className="flex items-center gap-3">
+                  <HiOutlineDocumentArrowDown className="text-red-600 w-6 h-6 shrink-0" />
+                  <div>
+                    <p className="text-sm font-bold text-gray-900 dark:text-white">
+                      Geo-Tagged Photos — Water Conservation Facilities
+                    </p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300">
+                      Official Geo-Tagged Documentation (PDF)
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href={waterConservationData.geoTaggedPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors"
+                >
+                  Click Here
+                  <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-6">
+                {waterConservationData.galleryHeading}
+              </h3>
+              <GalleryGrid items={waterConservationData.gallery} />
+            </div>
+          </>
+        )}
+
+        {selectedId === "waste-management" && (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {wasteManagementData.sections.map((sec) => {
+                const Icon = sec.icon;
+                return (
+                  <div
+                    key={sec.title}
+                    className="bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-4">
+                      <Icon className="text-red-600 w-6 h-6" />
+                    </div>
+                    <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-3">
+                      {sec.title}
+                    </h4>
+                    <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-6 text-justify">
+                      {sec.paragraphs.map((pText, pIdx) => (
+                        <p key={pIdx}>{pText}</p>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900 rounded-2xl p-6">
+              <div className="flex items-center gap-3">
+                <HiOutlineDocumentArrowDown className="text-red-600 w-6 h-6 shrink-0" />
+                <div>
+                  <p className="text-sm font-bold text-gray-900 dark:text-white">
+                    {wasteManagementData.documentLink.title}
+                  </p>
+                  <p className="text-xs text-gray-600 dark:text-gray-300">
+                    Official Memorandum of Understanding &amp; Policy Document
+                  </p>
+                </div>
+              </div>
+              <a
+                href={wasteManagementData.documentLink.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors"
+              >
+                Click Here
+                <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+              </a>
+            </div>
+
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-6">
+                Waste Management Photo Gallery
+              </h3>
+              <GalleryGrid items={wasteManagementData.gallery} />
+            </div>
+          </>
+        )}
+
+        {selectedId === "energy-conservation" && (
+          <>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+              <div className="lg:col-span-2">
+                <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-4">
+                  {energyConservationData.title}
+                </h3>
+                <div className="space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                  {energyConservationData.paragraphs.map((pText, pIdx) => (
+                    <p key={pIdx}>{pText}</p>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl overflow-hidden text-center">
+                <img
+                  src={imgElectricityConservation}
+                  alt="Conservation of Electricity"
+                  loading="lazy"
+                  className="w-full h-52 object-cover"
+                />
+                <p className="p-3 text-sm font-semibold text-gray-800 dark:text-gray-100">
+                  Conservation of Electricity
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-6">
+                {energyConservationData.documentsSectionTitle}
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {energyConservationData.documents.map((doc) => (
+                  <a
+                    key={doc.title}
+                    href={doc.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col items-center text-center gap-2 bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6 hover:border-red-300 dark:hover:border-red-800 transition-colors"
+                  >
+                    <HiOutlineDocumentArrowDown className="text-red-600 w-6 h-6" />
+                    <span className="text-sm font-semibold text-gray-800 dark:text-gray-100">
+                      {doc.title}
+                    </span>
+                    <span className="text-xs text-red-600 font-semibold">
+                      View Document (PDF)
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
+        {selectedId === "gender-sensitivity" && (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {genderSensitivityData.cards.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={card.title}
+                    className="bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-4">
+                      <Icon className="text-red-600 w-6 h-6" />
+                    </div>
+                    <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-3">
+                      {card.title}
+                    </h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-6 text-justify">
+                      {card.text}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-6">
+                Facility &amp; Security Photo Gallery
+              </h3>
+              <GalleryGrid
+                items={genderSensitivityData.gallery}
+                colsClass="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+              />
+            </div>
+
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-6">
+                Activities and Events for the promotion of gender equity during
+                the last five years
+              </h3>
+              <IQACResponsiveTable columns={genderColumns} rows={genderRows} />
+            </div>
+          </>
+        )}
+
+        {selectedId === "barrier-free" && (
+          <>
+            <div className="space-y-6">
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white">
+                Barrier Free Environment
+              </h3>
+              <BulletList items={barrierFreeData.points} />
+              <p className="text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                {barrierFreeData.paragraph}
+              </p>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-xl text-gray-900 dark:text-white mb-6">
+                Accessibility Infrastructure Gallery
+              </h4>
+              <GalleryGrid
+                items={barrierFreeData.gallery}
+                colsClass="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+              />
+            </div>
+          </>
+        )}
+
+        {selectedId === "social-responsibility" && (
+          <>
+            <div className="space-y-4">
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white">
+                Social Responsibility and Harmony
+              </h3>
+              <div className="space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                {socialResponsibilityData.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-xl text-gray-900 dark:text-white mb-4">
+                Activities
+              </h4>
+              <BulletList items={socialResponsibilityData.activities} />
+            </div>
+
+            <div>
+              <h4 className="font-bold text-xl text-gray-900 dark:text-white mb-6">
+                Cultural Harmony &amp; Outreach Gallery
+              </h4>
+              <GalleryGrid
+                items={socialResponsibilityData.gallery}
+                colsClass="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+              />
+            </div>
+          </>
+        )}
+
+        {selectedId === "code-of-conduct" && (
+          <div className="space-y-8">
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-4">
+                Code of Conduct
+              </h3>
+              <p className="text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                Sandip University has established a Monitoring Committee to
+                ensure adherence to the code of conduct. This committee is
+                tasked with promoting awareness and understanding of the code,
+                ensuring its effective compliance, and overseeing its
+                implementation among the university&apos;s teachers, students,
+                and staff.
+              </p>
+            </div>
+
+            <IQACResponsiveTable
+              columns={[
+                { key: "srNo", label: "Sr. No." },
+                { key: "title", label: "Title" },
+                { key: "link", label: "Link" },
+              ]}
+              rows={codeOfConductDocs.map((doc) => ({
+                srNo: (
+                  <span className="font-semibold text-red-600">{doc.srNo}</span>
+                ),
+                title: (
+                  <span className="font-semibold text-gray-900 dark:text-white">
+                    {doc.title}
+                  </span>
+                ),
+                link: (
+                  <a
+                    href={doc.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:text-red-700 transition-colors whitespace-nowrap"
+                  >
+                    CLICK HERE
+                    <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+                  </a>
+                ),
+              }))}
+            />
           </div>
+        )}
 
-        </div>
-      </main>
+        {selectedId === "best-practices" && (
+          <div className="space-y-14">
+            {/* Best Practice 1 */}
+            <div className="bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6 lg:p-8 space-y-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="max-w-3xl">
+                  <span className="text-red-600 font-semibold uppercase tracking-[3px] text-xs">
+                    Best Practice — 01
+                  </span>
+                  <h3 className="mt-2 font-bold text-xl lg:text-2xl text-gray-900 dark:text-white">
+                    Green and clean campus and cooperative movement, with the
+                    mission “Let us hold hands to save our planet for the
+                    future”
+                  </h3>
+                </div>
+                <a
+                  href="/pdf/iqac/sustainability/best-practices/best-practice-1-evidences.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors shrink-0"
+                >
+                  <HiOutlineDocumentArrowDown className="w-4 h-4" />
+                  Best Practice I Evidences
+                  <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+                </a>
+              </div>
 
-      <Footer />
-    </>
+              <p className="text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                Green and clean Campus, where environmentally friendly practices
+                and education combine to promote sustainable and eco-friendly
+                practices in the campus and beyond the campus. The green campus
+                concept offers the institution an opportunity to take the lead
+                in redefining its environmental culture through instilling
+                environmental ethics among students and staff.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-white dark:bg-[#111111] border border-gray-200 dark:border-slate-800 rounded-xl p-5">
+                  <h4 className="font-bold text-gray-900 dark:text-white mb-2">
+                    Objectives of the Practice
+                  </h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-6 text-justify">
+                    Environmental awareness and education, use of sustainable
+                    energy and energy saving initiatives, extensive recycling
+                    and composting, greening of the campus, protecting and
+                    conserving ecological systems and resources within the
+                    campus, and incorporating environmental concerns into social
+                    development and outreach initiatives.
+                  </p>
+                </div>
+                <div className="bg-white dark:bg-[#111111] border border-gray-200 dark:border-slate-800 rounded-xl p-5">
+                  <h4 className="font-bold text-gray-900 dark:text-white mb-2">
+                    The Context &amp; Evidence of Success
+                  </h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-6 text-justify">
+                    Plastic-free campus policy, vermicomposting pits converting
+                    solid waste into garden compost, rooftop rainwater runoff
+                    collection, rooftop solar panels, LED lighting, ~100 plant
+                    species including tagged medicinal herbs, and student-led
+                    environmental audits by SOET Civil Engineering students.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-gray-900 dark:text-white mb-3">
+                  Key Initiatives Implemented Since 2018
+                </h4>
+                <BulletList
+                  cols={2}
+                  items={[
+                    "Adoption of electric vehicles (EVs) by both faculty and students",
+                    "Curbing plastic usage across campus ecosystems",
+                    "Eco-friendly Ganesh Idols immersion at man-made ponds",
+                    "Educational visit to Suzlon Wind Power Plant",
+                    "Educational visit to Solid Waste Treatment Plant, Vilholi, Nashik",
+                    "Educational visit to Water Treatment Plant, Nilgiri Baag, Nashik",
+                    "Visit to Sewage Treatment Plant, Gangapur Road, Nashik",
+                    "3Rs Waste Management (Reduce, Reuse, Recycle) & paperless e-governance",
+                  ]}
+                />
+              </div>
+            </div>
+
+            {/* Best Practice 2 */}
+            <div className="bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6 lg:p-8 space-y-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="max-w-3xl">
+                  <span className="text-red-600 font-semibold uppercase tracking-[3px] text-xs">
+                    Best Practice — 02
+                  </span>
+                  <h3 className="mt-2 font-bold text-xl lg:text-2xl text-gray-900 dark:text-white">
+                    Protection of our water for future sustainability
+                  </h3>
+                </div>
+                <a
+                  href="/pdf/iqac/sustainability/best-practices/best-practice-2-evidences.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors shrink-0"
+                >
+                  <HiOutlineDocumentArrowDown className="w-4 h-4" />
+                  Best Practice II Evidences
+                  <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+                </a>
+              </div>
+
+              <p className="text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                With growing concerns over water scarcity and ecological
+                balance, Sandip University has implemented comprehensive
+                rainwater harvesting, groundwater recharge, water recycling, and
+                natural reservoir storage to serve both the campus and
+                surrounding rural communities.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-white dark:bg-[#111111] border border-gray-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+                  <h4 className="font-bold text-gray-900 dark:text-white">
+                    The Practice
+                  </h4>
+                  <BulletList
+                    items={[
+                      "Rainwater Harvesting from rooftops directed to percolation wells.",
+                      "Groundwater Recharge via open well and bore well replenishment.",
+                      "Water Recycling for campus garden irrigation.",
+                      "Neelam Sagar Dam (333 million litres capacity) and auxiliary reservoirs.",
+                      "Community extension workshops on water conservation.",
+                    ]}
+                  />
+                </div>
+                <div className="bg-white dark:bg-[#111111] border border-gray-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+                  <h4 className="font-bold text-gray-900 dark:text-white">
+                    Evidence of Success &amp; Impact
+                  </h4>
+                  <BulletList
+                    items={[
+                      "Total water storage capacity across reservoirs (including Neelam Sagar Dam) of ~571.1 million litres.",
+                      "Surplus water after annual campus consumption (205.2 million litres) supplied to surrounding villages such as Jategaon.",
+                      "Increased groundwater table benefiting surrounding agricultural lands.",
+                      "Significant reduction in freshwater demand and external water procurement costs.",
+                    ]}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {selectedId === "institutional-distinctiveness" && (
+          <div className="space-y-8">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="max-w-3xl">
+                <h3 className="font-bold text-2xl text-gray-900 dark:text-white mb-3">
+                  Title of the Practice: Empowering the students through
+                  holistic upskilling
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-7 text-justify">
+                  Sandip University focuses on social responsibility in higher
+                  education aiming to integrate national and international
+                  perspectives into its core initiatives—bridging theoretical
+                  knowledge with community service through legal aid camps,
+                  health awareness drives, village adoption, and the ‘Unnat
+                  Bharat Abhiyan’ across selected villages (Anjaneri, Vadholi,
+                  Khambale, Ganeshgaon Naik, and Talwade Trimbak).
+                </p>
+              </div>
+              <a
+                href="/pdf/iqac/sustainability/distinctiveness/institutional-distinctiveness-7-3-3.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors shrink-0"
+              >
+                <HiOutlineSparkles className="w-4 h-4" />
+                Institutional Distinctiveness (PDF)
+                <HiOutlineArrowTopRightOnSquare className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        )}
+
+        {selectedId === "equality-diversity" && (
+          <div className="space-y-8">
+            <div>
+              <h3 className="font-bold text-2xl text-gray-900 dark:text-white">
+                Equality, Diversity, Social Harmony And Inclusion Committee
+                Members
+              </h3>
+            </div>
+
+            <IQACResponsiveTable
+              columns={[
+                { key: "srNo", label: "Sr. No." },
+                { key: "name", label: "Name" },
+                { key: "designation", label: "Designation" },
+                { key: "position", label: "Position" },
+              ]}
+              rows={equalityCommitteeMembers.map((m) => ({
+                srNo: (
+                  <span className="font-semibold text-red-600">{m.srNo}</span>
+                ),
+                name: (
+                  <span className="font-semibold text-gray-900 dark:text-white">
+                    {m.name}
+                  </span>
+                ),
+                designation: m.designation,
+                position: (
+                  <span className="inline-block rounded-full bg-red-50 dark:bg-red-900/30 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300">
+                    {m.position}
+                  </span>
+                ),
+              }))}
+            />
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
